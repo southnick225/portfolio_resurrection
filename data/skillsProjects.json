@@ -1,6 +1,6 @@
 [
   {
-    "id": "developer-portfolio",
+    "id": 1,
     "title": "Developer Portfolio Application",
     "description": "A server-rendered portfolio application showcasing modular routing, reusable templates, responsive interfaces, and application deployment.",
     "status": "Live Production",
@@ -26,10 +26,29 @@
     "categories": [
       "full-stack"
     ],
-    "imageUrl": ""
+    "imageUrl": "",
+    "caseStudy": {
+      "overview": [
+        "This portfolio brings project work, technical skills, and professional experience together in a single server-rendered application. Its shared navigation and reusable EJS partials keep the experience consistent across pages.",
+        "Express serves the pages and static assets, while responsive CSS adapts the interface for desktop, tablet, and mobile. Project content is maintained in a shared JSON file so listings and case studies stay synchronized."
+      ],
+      "keyCapabilities": [
+        "Server-rendered pages with reusable EJS templates",
+        "Responsive desktop, tablet, and mobile layouts",
+        "Data-driven project showcases and case studies",
+        "Accessible navigation and project filtering"
+      ],
+      "version": "1.0.0",
+      "development": "Independent Project",
+      "role": "Full-Stack Developer",
+      "projectType": "Portfolio Application",
+      "applicationType": "Server-Rendered Web App",
+      "runtime": "Node.js",
+      "category": "Full-Stack Portfolio"
+    }
   },
   {
-    "id": "full-stack-business",
+    "id": 2,
     "title": "Full-Stack Business Application",
     "description": "A planned full-stack business application designed to demonstrate application architecture, authentication, data management, and practical business workflows.",
     "status": "Planned / In Development",
@@ -56,6 +75,25 @@
       "full-stack",
       "saas"
     ],
-    "imageUrl": ""
+    "imageUrl": "",
+    "caseStudy": {
+      "overview": [
+        "This planned business application will explore how a full-stack system can support practical business workflows. The intended scope includes authentication, data management, and a clear separation of frontend and backend responsibilities.",
+        "The proposed stack combines Angular and TypeScript with Node.js, Express, and MongoDB. Capabilities and implementation details will be updated as development progresses; they describe intended work rather than completed functionality."
+      ],
+      "keyCapabilities": [
+        "Planned: user authentication and access control",
+        "Planned: business data management",
+        "Planned: practical business workflows",
+        "Planned: Angular frontend with an Express backend"
+      ],
+      "version": null,
+      "development": "Independent Project",
+      "role": "Full-Stack Developer",
+      "projectType": "Business Application",
+      "applicationType": "Planned Full-Stack Web App",
+      "runtime": "Node.js (planned)",
+      "category": "Full-Stack Business"
+    }
   }
 ]

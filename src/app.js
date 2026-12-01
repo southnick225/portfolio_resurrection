@@ -28,6 +28,11 @@ app.get('/', (req, res) => {
 app.get('/projects', (req, res) => {
     res.render('pages/projects', { activeNav: 'projects', skillsProjects });
 });
+app.get('/projects/:id', (req, res, next) => {
+    const project = skillsProjects.find(project => String(project.id) === req.params.id);
+    if (!project) return next();
+    res.render('pages/projectCaseStudy', { activeNav: 'projects', project });
+});
 app.get('/skills', (req, res) => {
     res.render('pages/skillsPage', { activeNav: 'skills', skillsProjects });
 });

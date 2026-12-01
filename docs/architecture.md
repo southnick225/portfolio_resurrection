@@ -173,10 +173,18 @@ Contact URLs and visible labels are maintained together in `data/contact.json`; 
 
 Add new projects only in `data/skillsProjects.json`; `/projects` iterates every record and computes filter counts automatically. `/skills` continues to feature the first two records. Copy an existing object and retain all properties, using empty strings, empty arrays, or null action URLs for unused content.
 
-Each project declares `id`, `title`, `description`, `status`, `technologies`, `actions`, `categories`, and `imageUrl`. Actions declare `type` (`demo` or `source`), `label`, and `url`. Categories use the filter keys documented above.
+Each project declares a unique numeric `id`, `title`, `description`, `status`, `technologies`, `actions`, `categories`, `imageUrl`, and `caseStudy`. Actions declare `type` (`demo` or `source`), `label`, and `url`. Categories use the filter keys documented above.
 
 `imageUrl` is a local public asset path (for example `/images/my-project.png`) or an image URL. Declare it on every project; use `""` when no image is available. The shared partial displays a centered image placeholder for empty values. Images have descriptive alt text, lazy loading, and responsive 16:9 sizing. Adding a project requires no template changes or project ID registration.
 
 ### Shared project action buttons
 
 Skills in Action and Projects include `partials/skills-project-preview.ejs` once per card to render both the image/placeholder and action buttons as sibling elements. `/css/skills-project-preview.css` contains their shared styling, including icons, colors, button dimensions, mobile sizing, hover/focus states, and unavailable-link behavior. Page styles control grid placement: Projects keeps the image beside the information and actions on desktop and stacks them below 1024px; Skills retains its tablet grid.
+
+### Project case studies
+
+`GET /projects/:id` looks up a record by comparing its numeric `id` as a string to the path parameter and renders `pages/projectCaseStudy.ejs` with Projects navigation active. Unknown IDs fall through to the existing JSON 404 handler. Project listing titles link to these pages using URL-encoded IDs. There is no additional client-side JavaScript or data endpoint.
+
+Each project’s nested `caseStudy` object contains `overview` (an array of paragraphs), `keyCapabilities` (an array of strings), `version` (a version string without a leading `v`, or null for Unreleased), and `development` (a development arrangement label). Additional fields within `caseStudy` — `role`, `projectType`, `applicationType`, `runtime`, and `category` — supply the reference design's metadata. Existing title, description, status, technologies, actions, and imageUrl fields supply the remaining project content. Planned project capabilities are explicitly labeled as planned. These records are editorial content, not deployment telemetry.
+
+`/css/projectCaseStudy.css` provides the browser-style preview and metadata strip, two-column overview/details on desktop and tablet, and stacked mobile layout with actions below the preview. Empty image URLs display a placeholder. Shared header/footer partials preserve navigation; null action URLs remain unavailable without hrefs. All project text is escaped through EJS output tags.

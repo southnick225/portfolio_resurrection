@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="<%= project.description %>">
+    <title><%= project.title %> | Nicholas C. Taylor</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/projectCaseStudy.css">
+    <script src="/js/header.js" defer></script>
+</head>
+<body class="case-study-page">
+    <%- include('../partials/header') %>
+    <main class="case-study" id="main-content">
+        <div class="case-top"><a class="case-back" href="/projects"><span aria-hidden="true">←</span> Back to Projects</a></div>
+        <section class="case-hero" aria-labelledby="case-title">
+            <span class="case-status"><%= project.status %></span>
+            <h1 id="case-title"><%= project.title %></h1>
+            <p class="case-summary"><%= project.description %></p>
+        </section>
+        <div class="case-actions" role="group" aria-label="Project links">
+            <% for (const action of project.actions) { %>
+                <a class="case-action case-action-<%= action.type %>" <% if (action.url) { %>href="<%= action.url %>"<% } else { %>role="link" aria-disabled="true" title="<%= action.label %> coming soon"<% } %>><% if (action.type === 'source') { %><span aria-hidden="true">&lt;/&gt;</span><% } %><%= action.label %><% if (action.type === 'demo') { %><span aria-hidden="true">↗</span><% } %></a>
+            <% } %>
+        </div>
+        <section class="case-preview" aria-label="Application preview">
+            <div class="case-browser" aria-hidden="true"><span>● ● ●</span><span><%= project.id %> / preview</span><span></span></div>
+            <div class="case-preview-content">
+                <% if (project.imageUrl) { %>
+                    <img src="<%= project.imageUrl %>" alt="<%= project.title %> application preview" width="1920" height="1080" decoding="async">
+                <% } else { %>
+                    <div class="case-placeholder">
+                        <span class="case-image-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="1"/><path d="m3 19 6-6 4 4 3-3 5 5"/></svg></span>
+                        <p>Project Preview / Application UI</p><span>Project image coming soon</span>
+                        <span class="case-preview-label"><%= project.title %> // Preview</span>
+                    </div>
+                <% } %>
+            </div>
+            <dl class="case-metrics">
+                <% for (const [label, value] of [['Role', project.caseStudy.role], ['Project Type', project.caseStudy.projectType], ['Development', project.caseStudy.development], ['Status', project.status]]) { %>
+                    <div><dt><%= label %></dt><dd><%= value %></dd></div>
+                <% } %>
+            </dl>
+        </section>
+        <div class="case-body">
+            <section class="case-overview" aria-labelledby="overview-title">
+                <p class="case-eyebrow">01 // Discovery &amp; Intent</p>
+                <h2 id="overview-title">Project Overview</h2>
+                <div class="case-overview-copy"><% for (const paragraph of project.caseStudy.overview) { %><p><%= paragraph %></p><% } %></div>
+            </section>
+            <aside class="case-details" aria-labelledby="details-title">
+                <div class="case-details-heading"><h2 id="details-title"><span aria-hidden="true">☷</span> Project Details</h2><span class="case-version"><%= project.caseStudy.version ? `v${project.caseStudy.version}` : 'Unreleased' %></span></div>
+                <dl class="case-specs">
+                    <% for (const [label, value] of [['Category', project.caseStudy.category], ['Developer Role', project.caseStudy.role], ['Application Type', project.caseStudy.applicationType], ['Runtime Engine', project.caseStudy.runtime], ['Development', project.caseStudy.development], ['Current Status', project.status]]) { %>
+                        <div><dt><%= label %></dt><dd><%= value %></dd></div>
+                    <% } %>
+                </dl>
+                <section class="case-technologies" aria-labelledby="technologies-title"><h3 id="technologies-title">Technologies</h3><ul><% for (const technology of project.technologies) { %><li><%= technology %></li><% } %></ul></section>
+                <section class="case-capabilities" aria-labelledby="capabilities-title"><h3 id="capabilities-title">Key Capabilities</h3><ul><% for (const capability of project.caseStudy.keyCapabilities) { %><li><span aria-hidden="true">✓</span><%= capability %></li><% } %></ul></section>
+            </aside>
+        </div>
+        <div class="case-bottom"><a class="case-back" href="/projects"><span aria-hidden="true">←</span> Back to All Projects</a></div>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

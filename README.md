@@ -19,6 +19,8 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 
 ## Implemented functionality
 
+- `GET /projects/:id` renders a responsive project case study from `data/skillsProjects.json`, with overview, preview, project details, technologies, capabilities, and configured external actions. Project titles on `/projects` link to their case studies.
+
 - `GET /projects` renders the responsive projects showcase with projects from `data/skillsProjects.json`, shared image previews, category filters, and engineering principles. Desktop content is shared across tablet and mobile; project destinations and production metrics remain design placeholders. The shared header marks Projects current.
 - `GET /contact` renders a responsive contact hero, Email/LinkedIn/GitHub cards, and an availability panel based on the desktop, tablet, and mobile contact designs. Shared navigation and the homepage Contact Me button link to the page. Configure channel URLs, labels, and availability copy in `data/contact.json`; null URLs render unavailable links. No contact form or message delivery service is implemented.
 
@@ -30,7 +32,7 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 - Desktop and tablet share an 80px header; mobile uses a 64px header below 768px with an accessible dropdown.
 - An initials logo and a local black-and-white profile photo appear in the header. Future navigation links are marked unavailable.
 - Hero with availability badge, headline, responsive action placeholders, and engineering metrics adapted from the design references.
-- Shared responsive footer on all five pages, with branding, GitHub/LinkedIn placeholders, and a dynamic copyright year on desktop and tablet. Fixed mobile navigation links Overview (`/`), Projects (`/projects`), Stack (`/skills`), About (`/about`), and Connect (`/contact`), highlighting the current page.
+- Shared responsive footer on all pages, with branding, GitHub/LinkedIn placeholders, and a dynamic copyright year on desktop and tablet. Fixed mobile navigation links Overview (`/`), Projects (`/projects`), Stack (`/skills`), About (`/about`), and Connect (`/contact`), highlighting the current page.
 - JSON and URL-encoded request body parsing.
 - Static assets served from `src/public`, including theme/header CSS and `/js/header.js`.
 - Unmatched requests return a JSON 404 response; centralized error middleware returns a generic JSON 500 response.

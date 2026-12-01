@@ -95,3 +95,9 @@ Returns **200 OK — `text/html`** using `pages/aboutPage`. No inputs or authent
 ## Contact page: `GET /contact`
 
 Returns **200 OK — `text/html`** using `pages/contactPage` with the shared header/footer, three contact-channel cards, and an availability panel. No inputs or authentication are required; query parameters are ignored. HEAD returns headers without a body. `GET /css/contactPage.css` returns **200 CSS** with desktop, tablet, and mobile layouts. Contact content comes from `data/contact.json`; null channel URLs render unavailable links without href attributes. Configured email links use `mailto:` and external profile links open in a new tab with `noopener noreferrer`. No contact submission endpoint, message storage, or email delivery service is implemented.
+
+## Project case study: `GET /projects/:id`
+
+Returns **200 OK — `text/html`** using `pages/projectCaseStudy` for an exact numeric project `id` from `data/skillsProjects.json` (for example `/projects/1`). The path ID is required; no body, authentication, or query parameters are needed. HEAD returns headers without a body. Unknown IDs return the existing **404 JSON** response, `{"message":"Route not found"}`.
+
+The server supplies title, description, status, preview, technologies, and actions from the matching record. Overview paragraphs, capabilities, version, development arrangement, role, project type, application type, runtime, and category come from that record’s nested `caseStudy` object. Null versions display Unreleased; empty image URLs display a placeholder; null action URLs render unavailable links. `/css/projectCaseStudy.css` returns responsive CSS. Both back links return to `/projects`. This is an HTML page route, not a JSON project API.
