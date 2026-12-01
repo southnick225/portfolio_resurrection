@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/css/theme.css">
     <link rel="stylesheet" href="/css/header.css">
     <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/skills-project-preview.css">
     <link rel="stylesheet" href="/css/projectCaseStudy.css">
     <script src="/js/header.js" defer></script>
 </head>
@@ -20,14 +21,12 @@
     <main class="case-study" id="main-content">
         <div class="case-top"><a class="case-back" href="/projects"><span aria-hidden="true">←</span> Back to Projects</a></div>
         <section class="case-hero" aria-labelledby="case-title">
-            <span class="case-status"><%= project.status %></span>
+            <span class="case-status<%= project.status === 'Live Production' ? ' case-status-live' : '' %>"><%= project.status %></span>
             <h1 id="case-title"><%= project.title %></h1>
             <p class="case-summary"><%= project.description %></p>
         </section>
-        <div class="case-actions" role="group" aria-label="Project links">
-            <% for (const action of project.actions) { %>
-                <a class="case-action case-action-<%= action.type %>" <% if (action.url) { %>href="<%= action.url %>"<% } else { %>role="link" aria-disabled="true" title="<%= action.label %> coming soon"<% } %>><% if (action.type === 'source') { %><span aria-hidden="true">&lt;/&gt;</span><% } %><%= action.label %><% if (action.type === 'demo') { %><span aria-hidden="true">↗</span><% } %></a>
-            <% } %>
+        <div class="case-actions">
+            <%- include('../partials/project-actions', { project }) %>
         </div>
         <section class="case-preview" aria-label="Application preview">
             <div class="case-browser" aria-hidden="true"><span>● ● ●</span><span><%= project.id %> / preview</span><span></span></div>
@@ -50,7 +49,7 @@
         </section>
         <div class="case-body">
             <section class="case-overview" aria-labelledby="overview-title">
-                <p class="case-eyebrow">01 // Discovery &amp; Intent</p>
+                <p class="case-eyebrow">/ Discovery &amp; Intent</p>
                 <h2 id="overview-title">Project Overview</h2>
                 <div class="case-overview-copy"><% for (const paragraph of project.caseStudy.overview) { %><p><%= paragraph %></p><% } %></div>
             </section>

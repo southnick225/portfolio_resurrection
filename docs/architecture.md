@@ -179,7 +179,7 @@ Each project declares a unique numeric `id`, `title`, `description`, `status`, `
 
 ### Shared project action buttons
 
-Skills in Action and Projects include `partials/skills-project-preview.ejs` once per card to render both the image/placeholder and action buttons as sibling elements. `/css/skills-project-preview.css` contains their shared styling, including icons, colors, button dimensions, mobile sizing, hover/focus states, and unavailable-link behavior. Page styles control grid placement: Projects keeps the image beside the information and actions on desktop and stacks them below 1024px; Skills retains its tablet grid.
+Skills in Action and Projects include `partials/skills-project-preview.ejs` once per card to render both the image/placeholder and action buttons as sibling elements. That partial and the case study page both include `partials/project-actions.ejs`, keeping action markup, SVG icons, labels, and unavailable-link behavior consistent. `/css/skills-project-preview.css` contains their shared styling, including icons, colors, button dimensions, mobile sizing, hover/focus states, and unavailable-link behavior. Page styles control grid placement: Projects keeps the image beside the information and actions on desktop and stacks them below 1024px; Skills retains its tablet grid.
 
 ### Project case studies
 

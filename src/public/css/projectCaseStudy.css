@@ -6,14 +6,11 @@
 .case-back:hover { color: var(--header-primary); }
 .case-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 4px; background: #1b2028; color: var(--header-primary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .case-status::before { content: ''; width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--color-primary); }
+.case-status-live::before { background: var(--color-success); }
 .case-hero h1 { max-width: 1000px; margin: 20px 0; font: 700 56px/1.15 'Sora', sans-serif; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .case-summary { max-width: 800px; margin: 0; color: var(--header-muted); font-size: 18px; line-height: 30px; }
-.case-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0 40px; }
-.case-action { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; padding: 12px 24px; border-radius: 4px; background: #252a33; color: var(--header-text); font-size: 14px; font-weight: 600; text-decoration: none; }
-.case-action-demo { background: var(--color-primary); color: #002e54; box-shadow: 0 0 24px -4px rgb(15 151 255 / 35%); }
-.case-action span { font-size: 22px; line-height: 1; }
-.case-action[aria-disabled='true'] { cursor: default; }
-.case-action[href]:hover { filter: brightness(1.15); }
+.case-actions { margin: 24px 0 40px; }
+.case-actions > .skills-project-actions { max-width: 420px; }
 .case-preview { overflow: hidden; border-radius: 8px; background: #171c24; margin-bottom: 40px; }
 .case-browser { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; background: #252a33; color: #a3adbd; font: 12px/20px ui-monospace, monospace; }
 .case-browser > :first-child { color: #626c7b; letter-spacing: 3px; }
@@ -72,8 +69,9 @@
   .case-placeholder { min-height: 190px; border: 0; padding: 24px 16px; }
   .case-image-icon { width: 48px; height: 48px; }
   .case-placeholder p { font-size: 14px; margin-top: 12px; }
-  .case-actions { order: 2; flex-direction: column; gap: 6px; margin: 12px 0 28px; }
-  .case-action { min-height: 48px; }
+  .case-actions { order: 2; margin: 12px 0 28px; }
+  .case-actions > .skills-project-actions { max-width: none; flex-direction: column; }
+  .case-actions .skills-project-action { flex-basis: auto; }
   .case-body { order: 3; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .case-eyebrow { margin-bottom: 8px; }
   .case-overview h2 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
