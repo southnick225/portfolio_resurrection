@@ -19,7 +19,7 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 
 ## Implemented functionality
 
-- `GET /projects/:id` renders a responsive project case study from `data/skillsProjects.json`, with overview, preview, project details, technologies, capabilities, and configured external actions. Project titles on `/projects` link to their case studies.
+- `GET /projects/:id` renders a responsive project case study from `data/skillsProjects.json`, with overview, preview, project details, technologies, capabilities, and configured external actions. Entire project cards on `/projects` and in Skills in Action on `/skills` link to their case studies, while Live Demo and GitHub Source remain separate actions.
 
 - `GET /projects` renders the responsive projects showcase with projects from `data/skillsProjects.json`, shared image previews, category filters, and engineering principles. Desktop content is shared across tablet and mobile; project destinations and production metrics remain design placeholders. The shared header marks Projects current.
 - `GET /contact` renders a responsive contact hero, Email/LinkedIn/GitHub cards, and an availability panel based on the desktop, tablet, and mobile contact designs. Shared navigation and the homepage Contact Me button link to the page. Configure channel URLs, labels, and availability copy in `data/contact.json`; null URLs render unavailable links. No contact form or message delivery service is implemented.

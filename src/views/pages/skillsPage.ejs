@@ -243,7 +243,7 @@
                                     <span class="skills-project-number">Project <%= String(index + 1).padStart(2, '0') %></span>
                                     <span class="skills-project-status<%= project.status === 'Live Production' ? ' skills-project-status-live' : '' %>"><%= project.status %></span>
                                 </div>
-                                <h3 id="project-<%= project.id %>"><%= project.title %></h3>
+                                <h3 id="project-<%= project.id %>"><a class="project-case-study-link" href="/projects/<%= encodeURIComponent(project.id) %>"><%= project.title %></a></h3>
                                 <p class="skills-project-summary"><%= project.description %></p>
                                 <ul class="skills-project-technologies" role="list" aria-label="<%= project.title %> technologies">
                                     <% for (const technology of project.technologies) { %>
