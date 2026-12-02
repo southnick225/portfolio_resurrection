@@ -8,8 +8,8 @@ Local base URL: `http://localhost:3000` (adjust for `PORT`). No deployed base UR
 
 | Method | Path | Handler | Response |
 | --- | --- | --- | --- |
-| GET | `/` | Explicit inline application route | 200 HTML |
-| GET | `/projects` | Inline route rendering `pages/projects` | 200 HTML |
+| GET | `/` | Page router and homepage controller | 200 HTML |
+| GET | `/projects` | Page controller rendering `pages/projects` | 200 HTML |
 | GET / HEAD | `/css/theme.css` | Static middleware | CSS, or headers only for HEAD |
 | GET / HEAD | `/css/header.css`, `/css/homepage.css`, `/css/footer.css`, `/js/header.js` | Static middleware | CSS or JavaScript, or headers only for HEAD |
 | Any unmatched request | Any unmatched path | Catch-all middleware | 404 JSON |
@@ -78,7 +78,7 @@ The handler always sets status 500, including for body-parser errors such as mal
 
 ## Verification and planned interfaces
 
-Source of truth: [`src/app.js`](../src/app.js), [`server.js`](../server.js), and [`src/public/css/theme.css`](../src/public/css/theme.css). See [architecture](architecture.md) for middleware order and rendering behavior.
+Source of truth: [`src/routes/index.js`](../src/routes/index.js), [`src/controllers/pageController.js`](../src/controllers/pageController.js), [`src/app.js`](../src/app.js), [`server.js`](../server.js), and [`src/public/css/theme.css`](../src/public/css/theme.css). See [architecture](architecture.md) for middleware order and rendering behavior.
 
 `npm test` runs `node --test`; currently zero tests and suites are discovered. The curl examples provide manual checks and do not imply automated coverage.
 

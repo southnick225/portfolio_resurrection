@@ -44,7 +44,9 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 .
 ├── server.js                 # Starts the HTTP listener
 ├── src/
-│   ├── app.js                # Express setup, middleware, route, and error handlers
+│   ├── app.js                # Express setup, middleware, router mount, and error handler
+│   ├── routes/index.js       # Page routes and catch-all 404 registration
+│   ├── controllers/pageController.js # Page rendering, data lookup, and 404 response
 │   ├── views/pages/homepage.ejs # Homepage document
 │   ├── views/partials/header.ejs # Shared responsive header
 │   ├── views/404.ejs          # Unused error template
@@ -55,7 +57,7 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 └── LICENSE
 ```
 
-The app is exported separately from the server entry point. Routes and middleware currently live in `src/app.js`; there are no separate controller or service modules yet. EJS renders templates from the module-relative `src/views` directory. The homepage includes the shared header partial. Sora and Geist load through Google Fonts, with sans-serif fallbacks; application styling uses plain CSS.
+The app is exported separately from the server entry point. The app mounts `src/routes/index.js` with a single `app.use()` after static middleware. The router delegates page rendering, project lookup, and the catch-all JSON 404 response to `src/controllers/pageController.js`. Global error handling remains in `src/app.js`; no service layer is needed for the static JSON data. EJS renders templates from the module-relative `src/views` directory. The homepage includes the shared header partial. Sora and Geist load through Google Fonts, with sans-serif fallbacks; application styling uses plain CSS.
 
 ## Installation and local development
 

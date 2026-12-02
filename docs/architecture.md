@@ -21,7 +21,9 @@ Express and EJS are the only direct dependencies. Tailwind CDN references belong
 ```text
 server.js                         HTTP listener and server error event handling
 src/
-  app.js                          Express initialization, inline route, middleware
+  app.js                          Express initialization, middleware, router mount, global error handler
+  routes/index.js                 Page routes and catch-all 404 registration
+  controllers/pageController.js   Page rendering, static data lookup, and 404 response
   views/404.ejs                   Unused HTML error template
   views/pages/homepage.ejs        Homepage document, hero and header include
   views/partials/header.ejs       Shared responsive header
@@ -50,11 +52,10 @@ The app selects `ejs` as its view engine, then registers middleware in this orde
 1. `express.json()`.
 2. `express.urlencoded({ extended: true })`.
 3. `express.static(...)`, resolving `src/public` relative to the app module.
-4. Inline `GET /` handler.
-5. Catch-all JSON 404 handler.
-6. Four-argument error middleware returning JSON 500.
+4. Page router mounted at `/`, registering all six page routes followed by catch-all JSON 404 middleware.
+5. Four-argument error middleware returning JSON 500.
 
-The `views` setting resolves `src/views` relative to the app module. The root handler calls `res.render('pages/homepage')`, which includes `../partials/header`.
+The `views` setting resolves `src/views` relative to the app module. The router delegates `/` to the page controller, which calls `res.render('pages/homepage', { activeNav: 'home' })`, which includes `../partials/header`.
 
 ## Actual request lifecycle
 
@@ -63,9 +64,9 @@ flowchart TD
     A[Incoming HTTP request] --> B[Express JSON and URL-encoded parsers]
     B --> C[Static middleware: src/public]
     C -->|File served| D[Static response]
-    C -->|Falls through| E{GET / matches?}
-    E -->|Yes| F[Inline handler]
-    F --> G[EJS homepage and header → 200 HTML response]
+    C -->|Falls through| E{Page route matches?}
+    E -->|Yes| F[Page controller]
+    F --> G[EJS page and shared partials → 200 HTML response]
     E -->|No| H[Catch-all handler]
     H --> I[404 JSON response]
     B -->|Error| J[Global error middleware]
@@ -74,17 +75,17 @@ flowchart TD
     J --> K[500 JSON response]
 ```
 
-The root request flow is request → middleware → route handler → EJS rendering → HTML response. See [HTTP interface](api.md) for response details.
+The root request flow is request → middleware → router → controller → EJS rendering → HTML response. See [HTTP interface](api.md) for response details.
 
 ## Skills page
 
 `GET /skills` renders `src/views/pages/skillsPage.ejs`, reusing the header with Skills highlighted and linked in desktop/mobile navigation. `/css/skillsPage.css` styles Technologies & Capabilities: a responsive heading with a #0F97FF Capabilities accent, description, and four technology pills. A subtle, top-centered blue-to-cyan glow follows the tablet reference at desktop, tablet, and mobile widths. A non-interactive blurred CSS pseudo-element provides the glow without a grid background. Engineering Capabilities follows the hero divider with four semantic article cards: Application Architecture, API Development & Integration, Authentication & Security, and Performance & Reliability. The design references determine the copy, dark surfaces, blue decorative inline SVG icons, borders, and responsive spacing; CAP badges are omitted. CSS uses a two-column grid from 768px and stacked cards below 768px, without hover effects. No additional dependencies or client-side scripts are required. Modern Development Workflow follows with a semantic ordered list of Plan, Build, Test, Review, and Deploy stages, decorative accent bars (blue, with green for Deploy), and an AI-assisted workflow callout. Its grid uses five columns at 1024px and above, three from 768px to 1023px, and one below 768px. Stage numbers follow the breakpoint references, with only Deploy numbered on tablet. Cards are informational, not interactive controls or live progress indicators. Experience Beyond the Code follows with four semantic article cards covering site reliability and technical support, data operations and systems, technical training and collaboration, and full-stack software development. Each card has a description and a four-item skill list. The grid uses two columns from 768px and stacks below 768px; all screen sizes show category labels and decorative inline SVG icons. Desktop and tablet share the same card typography, rounded tags, and 16px corners, with larger desktop padding and grid spacing; mobile retains its compact layout. Skills in Action selects the first two records in `data/skillsProjects.json` using `skillsProjects.slice(0, 2)` in the page template and renders those project cards, side by side on desktop, stacked with split information/preview columns on tablet, and stacked vertically on mobile. A shared EJS preview partial renders each record’s `imageUrl` or a placeholder without checking project IDs. Its base and responsive styles live in `/css/skills-project-preview.css`; views reusing the partial should load this stylesheet alongside `/css/theme.css`. The page stylesheet retains the surrounding project card and section layout. The route passes the complete project array, so additional records remain available for other views without appearing in Skills in Action. Skills in Action cards use the former tablet capability-card hover treatment: a blue border and soft blue shadow, with transitions disabled for reduced motion. Tablet cards use 20px padding and 16px corners. Hover changes elsewhere on the Skills page, including shared header/footer elements, are disabled; focus, current-page, and expanded-menu states remain available. The homepage retains its hover behavior. The page includes the shared footer partial and loads `/css/footer.css`.
 
-`data/skillsProjects.json` stores the Developer Portfolio Application and Full-Stack Business Application design records, including descriptions, technology arrays, reference statuses, and an `actions` array with Live Demo and GitHub Source labels and null URLs. The `/skills` route imports these records and passes `skillsProjects` to EJS; titles, descriptions, statuses, technologies, and action labels are escaped when rendered. Each project’s `actions` array defines `type` (demo/source), `label`, and `url`. Both links render as styled buttons with individual hover backgrounds, border highlights, shadows, and a subtle lift. Null URLs produce disabled links without destinations; button hover styling is independent of the card hover. Transitions respect reduced motion. The shared preview displays an image with descriptive alt text and lazy loading, or an image placeholder when `imageUrl` is empty. The Live Production label is design copy, not verification of deployment.
+`data/skillsProjects.json` stores the Developer Portfolio Application and Full-Stack Business Application design records, including descriptions, technology arrays, reference statuses, and an `actions` array with Live Demo and GitHub Source labels and null URLs. The page controller imports these records and passes `skillsProjects` to EJS; titles, descriptions, statuses, technologies, and action labels are escaped when rendered. Each project’s `actions` array defines `type` (demo/source), `label`, and `url`. Both links render as styled buttons with individual hover backgrounds, border highlights, shadows, and a subtle lift. Null URLs produce disabled links without destinations; button hover styling is independent of the card hover. Transitions respect reduced motion. The shared preview displays an image with descriptive alt text and lazy loading, or an image placeholder when `imageUrl` is empty. The Live Production label is design copy, not verification of deployment.
 
 ## Routes, templates, and styling
 
-Routing uses `app.get()` directly; there are no separate routers, controllers, or services. The root handler renders the homepage without consuming parameters or parsed bodies.
+Routing uses `express.Router()` in `src/routes/index.js`, mounted once by `src/app.js`. Route registrations delegate to named handlers in `src/controllers/pageController.js`, which imports the project/contact JSON data, selects projects by ID, and renders EJS with the existing locals. Unknown project IDs call `next()` and reach the router’s final JSON 404 handler. The root handler renders the homepage without consuming parameters or parsed bodies. No separate model or service layer is needed for the current static data.
 
 `src/views/404.ejs` contains static HTML displaying “Page Not Found.” It has no dynamic EJS expressions, layouts, or partials, and the 404 handler does not render it. The homepage receives only its active navigation state; the unused 404 template receives no data.
 
@@ -135,7 +136,7 @@ Render is identified as the intended hosting target in project documentation. No
 ## Decisions, tradeoffs, and remaining work
 
 - Separating the app from its listener permits importing the app without starting the production listener.
-- Inline handlers keep the current small application simple; controller and service layers have not been introduced.
+- A router separates endpoint registration from controller rendering and data lookup; static JSON data does not require an additional service or model layer.
 - Static asset and view directory paths are module-relative.
 - Generic JSON errors limit internal details in responses, but the fixed 500 status loses distinctions between client parsing errors and server errors.
 - The header implements the responsive references; the animated homepage hero is implemented; remaining page sections, resume, and navigation destinations remain future work.
@@ -159,7 +160,7 @@ What I’m Building Today is the final implemented About section. It retains the
 ## Contact page
 
 
-`GET /contact` is a concise inline route in `src/app.js` that renders `src/views/pages/contactPage.ejs` with the trusted static content in `data/contact.json` and `activeNav: 'contact'`. The template reuses the shared header/footer and `partials/contact-icon.ejs` for inline SVG icons; `src/public/css/contactPage.css` contains scoped responsive styling. The desktop/tablet layout has three contact columns and two preference columns, which stack below 768px. Sora headings and Geist body text match the existing site.
+`GET /contact` is registered in `src/routes/index.js` and delegates to `renderContact` in `src/controllers/pageController.js`, which renders `src/views/pages/contactPage.ejs` with the trusted static content in `data/contact.json` and `activeNav: 'contact'`. The template reuses the shared header/footer and `partials/contact-icon.ejs` for inline SVG icons; `src/public/css/contactPage.css` contains scoped responsive styling. The desktop/tablet layout has three contact columns and two preference columns, which stack below 768px. Sora headings and Geist body text match the existing site.
 
 Contact URLs and visible labels are maintained together in `data/contact.json`; null URLs render unavailable anchors. Availability copy is maintained in the same file. No new dependencies, client scripts, services, forms, or persistence are required. The shared navigation, mobile footer Connect link, and homepage Contact Me action point to `/contact`. The mobile footer Projects link uses `/projects`.
 
