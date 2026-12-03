@@ -3,32 +3,34 @@
     {
       "id": "email",
       "title": "Email Me",
-      "description": "Reach out directly for hiring inquiries, technical advisory, or engineering proposals.",
+      "description": "Reach out directly for job opportunities, project collaborations, or general professional inquiries.",
       "url": null,
-      "label": "Email address coming soon"
+      "label": "Send an Email"
     },
     {
       "id": "linkedin",
       "title": "Connect on LinkedIn",
-      "description": "Expand our professional network, review my experience, and explore opportunities to work together.",
+      "description": "Connect with me professionally, explore my career background, and stay in touch.",
       "url": null,
-      "label": "LinkedIn profile coming soon"
+      "label": "View LinkedIn Profile"
     },
     {
       "id": "github",
       "title": "Explore My GitHub",
-      "description": "Inspect public repositories, full-stack projects, and the engineering decisions behind my work.",
+      "description": "Explore my public repositories, application projects, and the code behind my work.",
       "url": null,
-      "label": "GitHub profile coming soon"
+      "label": "View GitHub Profile"
     }
   ],
   "availability": {
     "title": "Currently Open to Opportunities",
     "badge": "Open to conversations",
-    "description": "Interested in full-stack and JavaScript/TypeScript engineering opportunities focused on maintainable applications, resilient backends, and thoughtful user experiences.",
-    "roles": "Full-Stack / TypeScript",
-    "technologies": "JavaScript, TypeScript, Node.js, Express",
-    "workplace": "Let's discuss your team",
-    "workplaceDetail": "Location and working arrangements on request"
+    "description": "I'm seeking software engineering opportunities where I can apply my full-stack development skills, multidisciplinary IT experience, and problem-solving abilities to contribute to meaningful products and collaborative teams.",
+    "roles": "Full-Stack & Software Engineering",
+    "rolesDescription": "Full-Stack · Frontend · Backend",
+    "technologies": "Angular, TypeScript, JavaScript, Node.js, Express",
+    "workplace": "Open to Discussion",
+    "workplaceDetail": "Based in Baton Rouge, Louisiana",
+    "workplaceSupportingText": "Open to discussing location and workplace preferences."
   }
 }

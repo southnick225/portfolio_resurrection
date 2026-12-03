@@ -20,7 +20,7 @@
     <main class="contact-main">
         <section class="contact-hero" aria-labelledby="contact-heading">
             <h1 id="contact-heading">Let's Build <span class="contact-highlight">Something Great.<span class="contact-text-wipe" aria-hidden="true">Something Great.</span></span></h1>
-            <p>Have an opportunity, architectural challenge, or visionary idea in mind? I'm always open to discussing how I can deliver scalable high-performance code to your engineering team.</p>
+            <p>I'm open to software engineering opportunities, meaningful collaborations, and conversations about building impactful software. If you're looking for a developer who brings technical versatility, curiosity, and a practical approach to problem-solving, I'd love to connect.</p>
         </section>
         <section class="contact-channels" aria-label="Contact channels">
             <% for (const channel of contact.channels) { %>
@@ -46,12 +46,12 @@
             <p class="contact-availability-description"><%= contact.availability.description %></p>
             <dl class="contact-preferences">
                 <div>
-                    <dt><%- include('../partials/contact-icon', { icon: 'roles' }) %> Preferred Roles</dt>
-                    <dd><strong><%= contact.availability.roles %></strong><span><%= contact.availability.technologies %></span></dd>
+                    <dt><%- include('../partials/contact-icon', { icon: 'roles' }) %> PREFERRED ROLES</dt>
+                    <dd><strong><%= contact.availability.roles %></strong><span><%= contact.availability.rolesDescription %></span><span><%= contact.availability.technologies %></span></dd>
                 </div>
                 <div>
-                    <dt><%- include('../partials/contact-icon', { icon: 'location' }) %> Workplace Model</dt>
-                    <dd><strong><%= contact.availability.workplace %></strong><span><%= contact.availability.workplaceDetail %></span></dd>
+                    <dt><%- include('../partials/contact-icon', { icon: 'location' }) %> WORK ARRANGEMENTS</dt>
+                    <dd><strong><%= contact.availability.workplace %></strong><span><%= contact.availability.workplaceDetail %></span><span><%= contact.availability.workplaceSupportingText %></span></dd>
                 </div>
             </dl>
         </section>
