@@ -12,7 +12,7 @@ A developer portfolio intended to showcase software engineering experience, tech
 | JavaScript | ES modules (`"type": "module"`). |
 | Express | HTTP server framework; manifest range `^5.3.0`, lockfile version `5.3.0`. |
 | EJS | Configured template engine; manifest range `^7.0.2`, lockfile version `7.0.2`. Renders the homepage and shared header partial. |
-| HTML and CSS | Responsive header styles, theme variables, and an unused EJS 404 template. |
+| HTML and CSS | Responsive header styles, theme variables, and shared EJS head/error templates. |
 | npm | Dependency management and development scripts. |
 
 Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed application dependency.
@@ -35,7 +35,7 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 - Shared responsive footer on all pages, with branding, GitHub/LinkedIn placeholders, and a dynamic copyright year on desktop and tablet. Fixed mobile navigation links Overview (`/`), Projects (`/projects`), Stack (`/skills`), About (`/about`), and Connect (`/contact`), highlighting the current page.
 - JSON and URL-encoded request body parsing.
 - Static assets served from `src/public`, including theme/header CSS and `/js/header.js`.
-- Unmatched requests return a JSON 404 response; centralized error middleware returns a generic JSON 500 response.
+- Unmatched requests render a 404 page; centralized error middleware renders a generic 500 page. Clients requesting JSON retain the existing error payloads. All errors use `noindex, nofollow`.
 - Configurable server port and server startup error handling.
 
 ## Architecture
@@ -49,7 +49,10 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 │   ├── controllers/pageController.js # Page rendering, data lookup, and 404 response
 │   ├── views/pages/homepage.ejs # Homepage document
 │   ├── views/partials/header.ejs # Shared responsive header
-│   ├── views/404.ejs          # Unused error template
+│   ├── config/seo.js         # Page metadata and configured URL helpers
+│   ├── views/partials/head.ejs # Shared SEO tags
+│   ├── views/404.ejs          # Not-found page
+│   ├── views/500.ejs          # Server-error page
 │   └── public/               # Theme/header/hero CSS and mobile-menu JavaScript
 ├── docs/designs/              # Design guide and desktop/tablet/mobile HTML + PNG references
 ├── package.json
@@ -57,7 +60,7 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 └── LICENSE
 ```
 
-The app is exported separately from the server entry point. The app mounts `src/routes/index.js` with a single `app.use()` after static middleware. The router delegates page rendering, project lookup, and the catch-all JSON 404 response to `src/controllers/pageController.js`. Global error handling remains in `src/app.js`; no service layer is needed for the static JSON data. EJS renders templates from the module-relative `src/views` directory. The homepage includes the shared header partial. Sora and Geist load through Google Fonts, with sans-serif fallbacks; application styling uses plain CSS.
+The app is exported separately from the server entry point. The app mounts `src/routes/index.js` with a single `app.use()` after static middleware. The router delegates page rendering, project lookup, and the catch-all 404 response to `src/controllers/pageController.js`. Global error handling remains in `src/app.js`; no service layer is needed for the static JSON data. EJS renders templates from the module-relative `src/views` directory. The homepage includes the shared header partial. Sora and Geist load through Google Fonts, with sans-serif fallbacks; application styling uses plain CSS.
 
 ## Installation and local development
 
@@ -88,6 +91,9 @@ Open `http://localhost:3000` to see the homepage. Use your configured port if di
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `3000` | Port used by the HTTP listener. |
+| `SITE_URL` | Unset | Production HTTP(S) origin, such as `https://your-domain.example`; enables canonical and Open Graph URLs. No path, credentials, query, or fragment. |
+| `SEO_IMAGE_URL` | `/images/hero_section_image.webp` when `SITE_URL` is set | Absolute HTTP(S) sharing-image URL or a path resolved against `SITE_URL`. |
+| `SEO_IMAGE_ALT` | Professional name and title | Accessible description of the sharing image. |
 
 `npm run dev` loads `.env` through Node's `--env-file` option and watches for changes. Create the file before running this command; `.env` is ignored by Git.
 
@@ -113,7 +119,7 @@ No build or lint script is defined.
 npm test
 ```
 
-The current test run discovers **zero tests and zero suites**. Automated test coverage has not been established.
+`npm test` verifies server-rendered metadata for all five primary routes and both project case studies, canonical URL normalization, duplicate tags, HTML/JSON errors, indexing directives, escaping, fallback metadata, HEAD requests, and static CSS delivery. Tests use a local HTTP server and a reserved example origin; no live deployment is contacted.
 
 With the server running, manually check:
 
@@ -123,15 +129,14 @@ curl -i http://localhost:3000/nonexistent
 curl -i http://localhost:3000/css/theme.css
 ```
 
-Expected results: HTTP 200 with HTML containing the Nick Taylor header for `/`; HTTP 404 with `{"message":"Route not found"}` for the unknown route; and HTTP 200 with CSS for the theme asset. Adjust the port if needed.
+Expected results: HTTP 200 with HTML containing the Nick Taylor header for `/`; HTTP 404 with an HTML error page for the unknown route (or `{"message":"Route not found"}` with `Accept: application/json`); and HTTP 200 with CSS for the theme asset. Adjust the port if needed.
 
-TODO: Add automated tests for routing, static assets, and error handling.
+Page-specific metadata is configured in `src/config/seo.js` and rendered through `src/views/partials/head.ejs`. Set `SITE_URL` in Render’s environment to the final public origin. Without it, canonical/`og:url` tags are omitted rather than advertising a placeholder domain. Relative sharing images also require `SITE_URL`; an absolute `SEO_IMAGE_URL` works independently. Review the existing default hero image or supply a dedicated social preview image before launch.
 
 ## Planned functionality and deployment
 
 - Implement EJS portfolio pages to present experience, skills, and projects.
 - Extend the implemented header with page sections using the references in [docs/designs](docs/designs/).
-- Decide whether to render the existing 404 template; unmatched routes currently return JSON.
 
 Render is the intended hosting platform; deployment configuration and a live deployment have not been verified.
 

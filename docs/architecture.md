@@ -2,7 +2,7 @@
 
 ## Overview
 
-Portfolio Resurrection is an early-stage Node.js/Express portfolio using server-side EJS rendering. The root route renders a homepage with a responsive header and animated hero; the application also serves static assets and JSON error responses. It has no Angular application, database, authentication, external integrations, or separate frontend build pipeline.
+Portfolio Resurrection is an early-stage Node.js/Express portfolio using server-side EJS rendering. The root route renders a homepage with a responsive header and animated hero; the application also serves static assets and HTML/JSON error responses. It has no Angular application, database, authentication, external integrations, or separate frontend build pipeline.
 
 ## Verified technologies
 
@@ -12,7 +12,7 @@ Portfolio Resurrection is an early-stage Node.js/Express portfolio using server-
 | Express | Manifest `^5.3.0`; lockfile `5.3.0`. HTTP routing, middleware, and static delivery. |
 | EJS | Manifest `^7.0.2`; lockfile `7.0.2`. Renders the homepage and shared header partial. |
 | npm | Lockfile-based dependency installation and start, development, and test scripts. |
-| HTML/CSS | Responsive header, CSS custom properties, and unused 404 template. |
+| HTML/CSS | Responsive header, CSS custom properties, and shared head/error templates. |
 
 Express and EJS are the only direct dependencies. Tailwind CDN references belong to design mockups, not an installed application styling framework.
 
@@ -24,7 +24,10 @@ src/
   app.js                          Express initialization, middleware, router mount, global error handler
   routes/index.js                 Page routes and catch-all 404 registration
   controllers/pageController.js   Page rendering, static data lookup, and 404 response
-  views/404.ejs                   Unused HTML error template
+  views/404.ejs                   HTML not-found template
+  views/500.ejs                   HTML server-error template
+  views/partials/head.ejs         Shared metadata rendering
+  config/seo.js                   Page metadata, URL/image configuration, fallbacks
   views/pages/homepage.ejs        Homepage document, hero and header include
   views/partials/header.ejs       Shared responsive header
   views/partials/footer.ejs       Responsive footer and mobile bottom navigation
@@ -52,8 +55,8 @@ The app selects `ejs` as its view engine, then registers middleware in this orde
 1. `express.json()`.
 2. `express.urlencoded({ extended: true })`.
 3. `express.static(...)`, resolving `src/public` relative to the app module.
-4. Page router mounted at `/`, registering all six page routes followed by catch-all JSON 404 middleware.
-5. Four-argument error middleware returning JSON 500.
+4. Page router mounted at `/`, registering all six page routes followed by catch-all HTML/JSON 404 middleware.
+5. Four-argument error middleware returning HTML/JSON 500 with indexing disabled.
 
 The `views` setting resolves `src/views` relative to the app module. The router delegates `/` to the page controller, which calls `res.render('pages/homepage', { activeNav: 'home' })`, which includes `../partials/header`.
 
@@ -68,11 +71,11 @@ flowchart TD
     E -->|Yes| F[Page controller]
     F --> G[EJS page and shared partials → 200 HTML response]
     E -->|No| H[Catch-all handler]
-    H --> I[404 JSON response]
+    H --> I[404 HTML or JSON response]
     B -->|Error| J[Global error middleware]
     C -->|Error| J
     F -->|Error| J
-    J --> K[500 JSON response]
+    J --> K[500 HTML or JSON response]
 ```
 
 The root request flow is request → middleware → router → controller → EJS rendering → HTML response. See [HTTP interface](api.md) for response details.
@@ -85,9 +88,9 @@ The root request flow is request → middleware → router → controller → EJ
 
 ## Routes, templates, and styling
 
-Routing uses `express.Router()` in `src/routes/index.js`, mounted once by `src/app.js`. Route registrations delegate to named handlers in `src/controllers/pageController.js`, which imports the project/contact JSON data, selects projects by ID, and renders EJS with the existing locals. Unknown project IDs call `next()` and reach the router’s final JSON 404 handler. The root handler renders the homepage without consuming parameters or parsed bodies. No separate model or service layer is needed for the current static data.
+Routing uses `express.Router()` in `src/routes/index.js`, mounted once by `src/app.js`. Route registrations delegate to named handlers in `src/controllers/pageController.js`, which imports the project/contact JSON data, selects projects by ID, and renders EJS with the existing locals. Unknown project IDs call `next()` and reach the router’s final 404 handler. The root handler renders the homepage without consuming parameters or parsed bodies. No separate model or service layer is needed for the current static data.
 
-`src/views/404.ejs` contains static HTML displaying “Page Not Found.” It has no dynamic EJS expressions, layouts, or partials, and the 404 handler does not render it. The homepage receives only its active navigation state; the unused 404 template receives no data.
+`src/views/404.ejs` and `500.ejs` render generic error pages through the shared head partial. Controllers supply metadata and active navigation alongside existing page data. HTML error pages have appropriate titles and `noindex, nofollow`; they omit canonical URLs.
 
 Static files are mounted at the URL root: `src/public/css/theme.css` is available at `/css/theme.css`. The theme defines reusable design variables. `/css/header.css` adds reference-specific header colors, Sora/Geist typography, and responsive layouts. The homepage loads these fonts from Google Fonts with sans-serif fallbacks. Design artifacts under `docs/designs` are outside the static root and are not served by this middleware.
 
@@ -117,7 +120,7 @@ Header Projects links navigate to `/` and Skills links navigate to `/skills` on 
 
 Body parsers are registered, but there are no form submission handlers, domain validation, or sanitization routines. Parsing failures reach the global handler, which always responds with status 500 rather than preserving an error's original status.
 
-Unknown requests return a generic JSON 404. The global error handler returns a generic message without exposing a stack trace; its current logging statement reads `error.error`. Server event errors are logged separately by `server.js`.
+Unknown requests return HTML 404 pages by default; clients preferring JSON retain the generic JSON payload. The global error handler applies the same negotiation to status 500, without exposing stacks or internal details. Both set `X-Robots-Tag: noindex, nofollow`. The error middleware delegates if headers have already been sent. Server event errors are logged separately by `server.js`.
 
 There is no custom authentication, authorization, session handling, rate limiting, CORS configuration, CSRF protection, or security-header middleware. `.env` is excluded from Git. No application route currently interpolates user input into HTML.
 
@@ -184,8 +187,16 @@ Skills in Action and Projects include `partials/skills-project-preview.ejs` once
 
 ### Project case studies
 
-`GET /projects/:id` looks up a record by comparing its numeric `id` as a string to the path parameter and renders `pages/projectCaseStudy.ejs` with Projects navigation active. Unknown IDs fall through to the existing JSON 404 handler. Project titles on Projects and Skills in Action link to these pages using URL-encoded IDs. A CSS pseudo-element stretches each title link across its card, preserving native keyboard navigation and opening links in a new tab. Individual action buttons sit above the stretched link so configured external links and unavailable actions retain their behavior. There is no additional client-side JavaScript or data endpoint.
+`GET /projects/:id` looks up a record by comparing its numeric `id` as a string to the path parameter and renders `pages/projectCaseStudy.ejs` with Projects navigation active. Unknown IDs fall through to the HTML/JSON 404 handler. Project titles on Projects and Skills in Action link to these pages using URL-encoded IDs. A CSS pseudo-element stretches each title link across its card, preserving native keyboard navigation and opening links in a new tab. Individual action buttons sit above the stretched link so configured external links and unavailable actions retain their behavior. There is no additional client-side JavaScript or data endpoint.
 
 Each project’s nested `caseStudy` object contains `overview` (an array of paragraphs), `keyCapabilities` (an array of strings), `version` (a version string without a leading `v`, or null for Unreleased), and `development` (a development arrangement label). Additional fields within `caseStudy` — `role`, `projectType`, `applicationType`, `runtime`, and `category` — supply the reference design's metadata. Existing title, description, status, technologies, actions, and imageUrl fields supply the remaining project content. Planned project capabilities are explicitly labeled as planned. These records are editorial content, not deployment telemetry.
 
 `/css/projectCaseStudy.css` provides the browser-style preview and metadata strip, two-column overview/details on desktop and tablet, and stacked mobile layout with actions below the preview. Empty image URLs display a placeholder. Shared header/footer partials preserve navigation; null action URLs remain unavailable without hrefs. All project text is escaped through EJS output tags.
+
+## Centralized SEO metadata
+
+`src/config/seo.js` exports the approved page configuration and `getMetadata()`. Controllers request metadata for each primary page; case studies override the project title, description, and canonical path using trusted project records. Application locals provide Home metadata as a fallback for views without explicit metadata. Error entries supply distinct titles, descriptions, and `noindex, nofollow`.
+
+`partials/head.ejs` renders charset, viewport, one title/description/robots tag, optional canonical URL, Open Graph tags, and Twitter/X cards with escaped EJS output. Page templates retain their existing stylesheets, fonts, favicon, and scripts, so layouts and asset loading are preserved. No dependency or client-side metadata layer is introduced.
+
+`SITE_URL` is an optional validated HTTP(S) origin read at startup; canonical paths are fixed configuration values or project IDs, independent of request hosts and query strings. A missing origin omits canonical/og:url tags. The default social image is the existing hero image when an origin is configured; `SEO_IMAGE_URL` overrides it with an HTTP(S) URL or a relative path, and `SEO_IMAGE_ALT` sets its description. Relative images require `SITE_URL`; invalid configuration fails at startup. Image tags are omitted when no image URL can be configured. Configure the real public origin and review the image before production deployment.

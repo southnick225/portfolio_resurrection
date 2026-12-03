@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import routes from './routes/index.js';
+import { getMetadata } from './config/seo.js';
 import { navigationLinks } from '../data/navigation.js';
 
 const app = express();
@@ -8,6 +9,7 @@ const app = express();
 //allows every ejs template to acces these properties without explicitly passing through the res.render()
 app.locals.navigationLinks = navigationLinks;
 app.locals.activeNav = null;
+app.locals.metadata = getMetadata();
 
 //configure ejs
 app.set('view engine', 'ejs');
@@ -25,11 +27,12 @@ app.use('/', routes);
 
 //global error handler
 app.use((error, req, res, next) => {
-    console.log(error.error);
-
-    res.status(500).json({
-        message: 'Internal server error'
-    });
+    if (res.headersSent) return next(error);
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (req.accepts(['html', 'json']) === 'json') {
+        return res.status(500).json({ message: 'Internal server error' });
+    }
+    res.status(500).render('500', { metadata: getMetadata('error', { path: null }) });
 });
 
 export default app;

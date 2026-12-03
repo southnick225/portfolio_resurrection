@@ -1,0 +1,22 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= metadata.title %></title>
+<meta name="description" content="<%= metadata.description %>">
+<meta name="robots" content="<%= metadata.robots %>">
+<% if (metadata.canonicalUrl) { %>
+<link rel="canonical" href="<%= metadata.canonicalUrl %>">
+<meta property="og:url" content="<%= metadata.canonicalUrl %>">
+<% } %>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas C. Taylor">
+<meta property="og:title" content="<%= metadata.title %>">
+<meta property="og:description" content="<%= metadata.description %>">
+<meta name="twitter:card" content="<%= metadata.imageUrl ? 'summary_large_image' : 'summary' %>">
+<meta name="twitter:title" content="<%= metadata.title %>">
+<meta name="twitter:description" content="<%= metadata.description %>">
+<% if (metadata.imageUrl) { %>
+<meta property="og:image" content="<%= metadata.imageUrl %>">
+<meta property="og:image:alt" content="<%= metadata.imageAlt %>">
+<meta name="twitter:image" content="<%= metadata.imageUrl %>">
+<meta name="twitter:image:alt" content="<%= metadata.imageAlt %>">
+<% } %>
