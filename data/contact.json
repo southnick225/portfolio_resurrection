@@ -2,6 +2,7 @@
   "channels": [
     {
       "id": "email",
+      "address": "nick.taylor.subr@gmail.com",
       "title": "Email Me",
       "description": "Reach out directly for job opportunities, project collaborations, or general professional inquiries.",
       "url": null,
@@ -11,14 +12,14 @@
       "id": "linkedin",
       "title": "Connect on LinkedIn",
       "description": "Connect with me professionally, explore my career background, and stay in touch.",
-      "url": null,
+      "url": "https://www.linkedin.com/in/nicholas-taylor-164082156",
       "label": "View LinkedIn Profile"
     },
     {
       "id": "github",
       "title": "Explore My GitHub",
       "description": "Explore my public repositories, application projects, and the code behind my work.",
-      "url": null,
+      "url": "https://github.com/southnick225",
       "label": "View GitHub Profile"
     }
   ],

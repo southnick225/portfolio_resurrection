@@ -99,3 +99,22 @@
 @media (max-width: 767px) {
   .contact-page { --motion-enter-duration: var(--motion-duration-moderate); }
 }
+
+/* Configured contact links stretch across their cards; email copy stays above. */
+.contact-email-actions { display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: auto; }
+.contact-email-actions .contact-channel-link { flex: 1; min-width: 0; margin-top: 0; }
+.contact-email-link > span { position: relative; z-index: 2; }
+.contact-channel-link[href]::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.contact-channel-link[href]:focus-visible::after { outline: 2px solid var(--header-primary); outline-offset: 4px; }
+.contact-copy-control { position: relative; z-index: 2; flex: 0 0 44px; }
+.contact-copy-control[hidden], .contact-copy-button svg[hidden] { display: none; }
+.contact-copy-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--header-primary); cursor: pointer; }
+.contact-copy-button:focus-visible { outline: 2px solid var(--header-primary); outline-offset: 4px; }
+.contact-copy-button[data-copied] { color: var(--color-success); }
+.contact-copy-feedback { position: absolute; top: calc(100% + 2px); right: 0; color: var(--header-muted); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .contact-copy-button:hover { background: var(--header-surface); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-copy-button { transition: color var(--motion-duration-fast) var(--motion-ease-standard), background-color var(--motion-duration-fast) var(--motion-ease-standard); }
+}
