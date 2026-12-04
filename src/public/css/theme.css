@@ -62,6 +62,8 @@
   --motion-distance-sm: 8px;
   --motion-distance-md: 16px;
   --motion-distance-lg: 24px;
+  --motion-distance-offscreen: 100vw;
+  --motion-distance-offscreen-block: 100vh;
 
   /* Stagger intervals */
   --motion-stagger-fast: 60ms;

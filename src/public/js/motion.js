@@ -39,7 +39,7 @@ function observeEntrances() {
 }
 
 function completeEntrance(event) {
-  if (event.animationName === 'motion-fade-up' && event.target.matches('[data-motion-item]')) {
+  if (['motion-fade-up', 'motion-fade-horizontal'].includes(event.animationName) && event.target.matches('[data-motion-item]')) {
     event.target.classList.remove('motion-enter');
   }
 }

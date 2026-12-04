@@ -2,6 +2,9 @@
 @keyframes motion-fade-up {
   from { opacity: 0; transform: translateY(var(--motion-enter-distance, var(--motion-distance-md))); }
 }
+@keyframes motion-fade-horizontal {
+  from { opacity: 0; transform: translateX(var(--motion-enter-offset-x, var(--motion-distance-md))); }
+}
 @keyframes motion-fade-in {
   from { opacity: 0; }
 }
