@@ -76,8 +76,7 @@
 .hero-button-primary { background: var(--color-primary-hover); color: #003c63; box-shadow: 0 0 24px rgb(56 170 255 / 35%); }
 .hero-button-secondary { background: #1b2028; color: var(--header-text); }
 .hero-button { cursor: pointer; }
-@media (hover: hover) {
-  .hero-button { transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease; }
+@media (hover: hover) and (pointer: fine) {
   .hero-button-primary:hover { background: var(--header-primary); color: #003354; box-shadow: 0 0 28px rgb(56 170 255 / 50%); }
   .hero-button-secondary:hover { background: #343943; color: var(--header-primary); box-shadow: inset 0 0 0 1px rgb(152 203 255 / 30%); }
 }
@@ -120,4 +119,37 @@
   .hero-button { width: 100%; padding-inline: 16px; }
   .hero-button-primary { box-shadow: 0 4px 6px rgb(0 0 0 / 10%); }
   .hero-button-secondary { background: var(--header-surface); font-weight: 500; }
+}
+
+/* Sequence order belongs to this hero; reusable entrances live in motion.css. */
+.hero { --motion-enter-ease: var(--motion-ease-standard); --motion-enter-duration: var(--motion-duration-entrance-relaxed); --motion-enter-stagger: var(--motion-stagger-slow); }
+.hero-status { --motion-order: 0; }
+.hero h1 { --motion-order: 1; }
+.hero-description { --motion-order: 2; }
+.hero-actions { --motion-order: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero::after {
+    animation: motion-fade-in calc(var(--motion-enter-duration, var(--motion-duration-entrance)) + var(--motion-duration-normal))
+      var(--motion-ease-standard) var(--motion-enter-stagger, var(--motion-stagger-normal)) backwards;
+  }
+  .hero-button {
+    transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
+      color var(--motion-duration-fast) var(--motion-ease-standard),
+      box-shadow var(--motion-duration-fast) var(--motion-ease-standard),
+      transform var(--motion-duration-fast) var(--motion-ease-standard);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-button[href]:not([aria-disabled="true"], [aria-busy="true"]):hover { transform: translateY(calc(var(--motion-distance-xs) / -2)); }
+  }
+  .hero-button[href]:not([aria-disabled="true"], [aria-busy="true"]):active {
+    transform: scale(var(--motion-scale-press));
+    /* Apply short taps immediately; the tokenized transition eases release. */
+    transition-duration: 0s;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero { --motion-enter-duration: calc(var(--motion-duration-entrance-relaxed) - var(--motion-duration-normal)); --motion-enter-stagger: var(--motion-stagger-normal); --motion-enter-distance: var(--motion-distance-md); }
+}
+@media (max-width: 767px) {
+  .hero { --motion-enter-duration: calc(var(--motion-duration-entrance-relaxed) - var(--motion-duration-normal)); --motion-enter-stagger: var(--motion-stagger-normal); --motion-enter-distance: var(--motion-distance-sm); }
 }

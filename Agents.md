@@ -270,3 +270,63 @@ Before completing a development task:
 5. Report which documentation files were updated, or state that no documentation changes were necessary.
 
 Do not automatically create Git commits unless explicitly requested.
+
+## 15. Motion Design System
+
+### Design Intent and Scope
+
+- Keep motion restrained, purposeful, and consistent with the portfolio's professional, technical identity. Support hierarchy and interaction without distracting from content.
+- Prioritize usability, accessibility, and performance; preserve content, layout, typography, and colors.
+- Use the simplest effective pattern: subtle entrances, grouped reveals, hover lifts, link and button feedback, or state transitions for navigation, forms, disclosures, and graphics. Do not animate every element.
+- Keep Home, Projects, and Skills moderate in intensity, About low to moderate, and Contact, header, and footer low. These are directions, not mandatory effects.
+- Apply these requirements to requested work; do not retroactively alter existing effects or animate unrelated sections.
+
+### Sources of Truth and Engineering Constraints
+
+- `src/public/css/theme.css` is the single source of truth for motion tokens: `--motion-duration-*`, `--motion-ease-*`, `--motion-distance-*`, `--motion-stagger-*`, and `--motion-scale-*`. Reuse these values rather than duplicating numerical definitions in documentation, CSS, or JavaScript. Define any necessary new tokens there and explain exceptions.
+- Existing CSS and JavaScript implementations are the source of truth for behavior. Inspect affected components before extending them:
+  - `src/public/css/motion.css` provides reusable CSS entrance keyframes and the `.motion-enter` utility. Homepage sequence order and responsive token combinations live in `src/public/css/homepage.css`; general scroll reveals remain pending.
+  - `src/public/css/skills-project-preview.css` provides shared project-action transitions.
+  - `src/public/css/header.css` and `src/public/js/header.js` own menu-icon transitions and navigation visibility/focus behavior; `src/public/css/footer.css` owns footer transitions.
+  - `src/public/css/hero-grid.css` and `src/public/js/hero-grid.js` own the decorative hero grid, including visibility, reduced-motion, and lifecycle handling. Its observer is not a general scroll-reveal utility.
+  - Page styles under `src/public/css/` own their local effects; `src/public/js/projects.js` owns filter visibility and announcements, not animated filtering.
+- Prefer native CSS and vanilla JavaScript. Third-party animation dependencies require explicit approval.
+- Centralize reusable keyframes, utilities, and behavior within the existing structure; use reusable classes or declarative data attributes in EJS. Keep page-specific behavior separate and avoid duplicated controllers.
+- For future scroll reveals, prefer a shared `IntersectionObserver`, reveal once per page load, and stop observing completed elements. Avoid scroll listeners and repeated DOM measurements.
+
+### Choreography and Responsive Behavior
+
+- Follow reading order, introduce headings before supporting content, and coordinate small groups with capped stagger delays.
+- Keep hero sequences brief and above-the-fold content prompt. Never block interaction while motion completes.
+- Reuse existing responsive breakpoints. Reduce movement, duration, stagger, and decorative activity on smaller screens; preserve immediate interaction and smooth scrolling.
+- Gate hover-specific effects by input capability using `(hover: hover)` and `(pointer: fine)`; provide touch feedback and equivalent keyboard interaction.
+
+### Accessibility and Performance
+
+- Respect `prefers-reduced-motion`: disable or substantially simplify nonessential motion while preserving equivalent content and functionality.
+- Use progressive enhancement. Content must remain visible and usable when JavaScript fails, is disabled, or required APIs are unavailable; do not hide it unconditionally during initialization.
+- Preserve keyboard navigation, visible focus, and focus management. Hidden controls must not remain unintentionally focusable; important information must not depend on hover or animation.
+- Prefer `transform` and `opacity`. Avoid layout-affecting animation, expensive animated shadows/filters/blur, global `transition: all`, and permanent or indiscriminate `will-change`.
+- Prevent layout shifts, horizontal overflow, artificial delays, and regressions to LCP, CLS, or INP. Adapt to device performance rather than assuming a fixed frame rate.
+- Unless explicitly requested and approved, avoid scroll hijacking or forced scrolling, custom cursors, excessive bouncing/spinning/elasticity, aggressive parallax or zoom, distracting infinite effects, excessive simultaneous animation, artificial loaders, and blocking page transitions. Accessibility and content visibility remain requirements.
+
+### Implementation Gaps and Pending Specifications
+
+The token vocabulary exists, but existing effects still contain local timing, easing, and movement values. The hero grid and several page effects recur decoratively. These are inconsistencies to review when those effects are in scope, not authorization to change them now.
+
+Homepage hero entrances, stagger order, and responsive token combinations are implemented in `src/public/css/motion.css` and `src/public/css/homepage.css`. General scroll reveals remain unimplemented. Preserve their pending requirements:
+
+- Desktop reveals: approximately 450ms; translation 16–24px; stagger 80–100ms.
+- Tablet reveals: 350–450ms; translation 12–16px; stagger 60–80ms.
+- Mobile reveals: approximately 350ms; translation 8–12px; stagger approximately 60ms. Avoid heavy parallax and continuous decorative motion.
+- Keep coordinated hero entrances preferably under one second and card hover lifts typically within the extra-small distance token.
+
+These scroll-reveal combinations are not yet encoded in CSS; their intermediate distances are not existing tokens. When implementing them, centralize any required values in `src/public/css/theme.css` and replace these pending numerical specifications with references. Approved patterns are options, not claims of existing infrastructure.
+
+### Incremental Implementation Workflow
+
+1. Inspect the requested section's markup, styles, behavior, and relevant shared infrastructure; identify missing tokens or utilities before replacing specifications with references.
+2. Select the simplest appropriate pattern and reuse tokens and behavior. Limit changes to that section and necessary shared infrastructure, preserving the visual identity and existing functionality.
+3. Implement responsive, progressively enhanced, accessible behavior within the constraints above.
+4. Validate desktop, tablet, mobile, relevant input/focus states, reduced motion, and JavaScript/API fallbacks where affected; check console/network errors when browser testing is warranted.
+5. Report behavior, modified files, verification, and exceptions or remaining gaps. A section-specific request never authorizes whole-site animation.

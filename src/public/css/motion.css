@@ -1,0 +1,15 @@
+/* Content has no hidden resting state; only an active entrance changes it. */
+@keyframes motion-fade-up {
+  from { opacity: 0; transform: translateY(var(--motion-enter-distance, var(--motion-distance-md))); }
+}
+@keyframes motion-fade-in {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enter {
+    animation: motion-fade-up var(--motion-enter-duration, var(--motion-duration-entrance))
+      var(--motion-enter-ease, var(--motion-ease-entrance)) calc(var(--motion-order, 0) * var(--motion-enter-stagger, var(--motion-stagger-normal))) backwards;
+  }
+  /* Focus bypasses visual delays without restarting the animation on blur. */
+  .motion-enter:focus-within { opacity: 1 !important; transform: none !important; }
+}
