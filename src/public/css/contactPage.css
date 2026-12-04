@@ -4,25 +4,8 @@
 .contact-hero h1 { margin: 0 0 24px; font: 700 56px/64px "Sora", sans-serif; letter-spacing: -0.025em; }
 .contact-hero h1 span { color: var(--color-primary-hover); }
 .contact-hero h1 .contact-highlight { position: relative; display: inline-block; max-width: 100%; color: #0f97ff; }
-.contact-hero h1 .contact-text-wipe { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .contact-hero h1 .contact-text-wipe {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    color: #fff;
-    animation: contact-text-wipe 3s linear infinite;
-  }
-}
-@keyframes contact-text-wipe {
-  0% { clip-path: inset(0 100% 0 0); }
-  50% { clip-path: inset(0 0 0 0); }
-  100% { clip-path: inset(0 100% 0 0); }
-}
 @media (forced-colors: active) {
   .contact-hero h1 .contact-highlight { color: CanvasText; }
-  .contact-hero h1 .contact-text-wipe { display: none; }
 }
 .contact-hero p { max-width: 760px; margin: 0 auto; color: var(--header-muted); font-size: 18px; line-height: 1.625; }
 .contact-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 56px; }
@@ -63,7 +46,7 @@
 .contact-preferences dd span { display: block; color: var(--header-muted); font-size: 13px; line-height: 20px; }
 .contact-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .contact-card:focus-within { box-shadow: inset 0 0 0 1px rgb(56 170 255 / 35%), 0 8px 24px -12px rgb(56 170 255 / 20%); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .contact-card:hover { cursor: pointer; box-shadow: inset 0 0 0 1px rgb(56 170 255 / 35%), 0 8px 24px -12px rgb(56 170 255 / 20%); }
   .contact-card:hover .contact-icon { background: rgb(56 170 255 / 12%); color: var(--color-primary-hover); }
   .contact-preferences > div:hover { box-shadow: inset 0 0 0 1px rgb(56 170 255 / 25%), 0 6px 20px -12px rgb(56 170 255 / 18%); }
@@ -71,7 +54,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .contact-card, .contact-channel-link, .contact-icon, .contact-preferences > div { transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .contact-card:hover, .contact-preferences > div:hover { transform: translateY(-2px); }
   }
 }
@@ -109,4 +92,10 @@
   .contact-preferences { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .contact-preferences > div { padding: 14px; border: 1px solid rgb(63 72 81 / 30%); border-radius: 12px; background: #131d2e; }
   .contact-preferences strong { font-size: 14px; line-height: 22px; }
+}
+
+/* Shared entrance timing with smaller travel for the low-motion Contact page. */
+.contact-page { --motion-enter-duration: var(--motion-duration-slow); --motion-enter-distance: var(--motion-distance-xs); --motion-enter-stagger: var(--motion-stagger-fast); }
+@media (max-width: 767px) {
+  .contact-page { --motion-enter-duration: var(--motion-duration-moderate); }
 }

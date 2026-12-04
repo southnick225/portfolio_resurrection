@@ -8,32 +8,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/theme.css">
     <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/motion.css">
     <link rel="stylesheet" href="/css/skillsPage.css">
     <link rel="stylesheet" href="/css/skills-project-preview.css">
     <link rel="stylesheet" href="/css/footer.css">
     <script src="/js/header.js" defer></script>
+    <script src="/js/motion.js" defer></script>
 </head>
 <body class="skills-page">
     <%- include('../partials/header') %>
     <main>
         <section class="skills-hero" aria-labelledby="skills-heading">
-            <div class="skills-hero-inner">
-                <h1 id="skills-heading">Technologies &amp; <span>Capabilities</span></h1>
-                <p class="skills-description">A full-stack development skill set spanning responsive frontend applications, backend services, RESTful APIs, and database integration, with an emphasis on maintainability, reliability, and modern engineering practices.</p>
-                <ul class="skills-technologies" aria-label="Core technologies">
-                    <li><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="skills-hero-inner" data-motion-group>
+                <h1 id="skills-heading" data-motion-item>Technologies &amp; <span>Capabilities</span></h1>
+                <p class="skills-description" data-motion-item>A full-stack development skill set spanning responsive frontend applications, backend services, RESTful APIs, and database integration, with an emphasis on maintainability, reliability, and modern engineering practices.</p>
+                <ul class="skills-technologies" data-motion-group aria-label="Core technologies">
+                    <li data-motion-item><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg><span>Full-Stack Development</span></li>
-                    <li><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li data-motion-item><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg><span>TypeScript</span></li>
-                    <li><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li data-motion-item><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg><span>Angular</span></li>
-                    <li><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li data-motion-item><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg><span>Node.js</span></li>
-                    <li><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li data-motion-item><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path d="M8 8l-4 4 4 4m8-8l4 4-4 4M14 4l-4 16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg><span>Express</span></li>
                 </ul>
@@ -41,34 +43,34 @@
         </section>
         <section class="engineering-capabilities" aria-labelledby="capabilities-heading">
             <div class="capabilities-inner">
-                <div class="capabilities-heading">
-                    <p class="capabilities-eyebrow">// ENGINEERING PRACTICES</p>
-                    <h2 id="capabilities-heading">Engineering Capabilities</h2>
-                    <p class="capabilities-description">My technical capabilities extend beyond individual languages and frameworks to the design, implementation, integration, and troubleshooting of full-stack applications.</p>
+                <div class="capabilities-heading" data-motion-group>
+                    <p class="capabilities-eyebrow" data-motion-item>// ENGINEERING PRACTICES</p>
+                    <h2 id="capabilities-heading" data-motion-item>Engineering Capabilities</h2>
+                    <p class="capabilities-description" data-motion-item>My technical capabilities extend beyond individual languages and frameworks to the design, implementation, integration, and troubleshooting of full-stack applications.</p>
                 </div>
-                <div class="capabilities-grid">
-                    <article class="capability-card">
+                <div class="capabilities-grid" data-motion-group>
+                    <article class="capability-card" data-motion-item>
                         <span class="capability-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                         </span>
                         <h3>Application Architecture</h3>
                         <p>Structuring applications with reusable components, service layers, modular routing, and clear separation of concerns to support maintainability and extensibility.</p>
                     </article>
-                    <article class="capability-card">
+                    <article class="capability-card" data-motion-item>
                         <span class="capability-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                         </span>
                         <h3>API Development &amp; Integration</h3>
                         <p>Developing RESTful APIs, implementing middleware, managing request validation and error handling, and connecting frontend applications to backend services and databases.</p>
                     </article>
-                    <article class="capability-card">
+                    <article class="capability-card" data-motion-item>
                         <span class="capability-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                         </span>
                         <h3>Authentication &amp; Security</h3>
                         <p>Implementing authentication and authorization, password hashing, protected routes, input validation, and secure management of application configuration.</p>
                     </article>
-                    <article class="capability-card">
+                    <article class="capability-card" data-motion-item>
                         <span class="capability-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                         </span>
@@ -80,13 +82,13 @@
         </section>
         <section class="development-workflow" aria-labelledby="workflow-heading">
             <div class="workflow-inner">
-                <div class="workflow-heading">
-                    <p class="workflow-eyebrow">// METHODOLOGY</p>
-                    <h2 id="workflow-heading">Modern Development Workflow</h2>
-                    <p class="workflow-description">An iterative approach to software development that combines established engineering practices with AI-assisted tools to accelerate implementation, encourage experimentation, and support code quality.</p>
+                <div class="workflow-heading" data-motion-group>
+                    <p class="workflow-eyebrow" data-motion-item>// METHODOLOGY</p>
+                    <h2 id="workflow-heading" data-motion-item>Modern Development Workflow</h2>
+                    <p class="workflow-description" data-motion-item>An iterative approach to software development that combines established engineering practices with AI-assisted tools to accelerate implementation, encourage experimentation, and support code quality.</p>
                 </div>
-                <ol class="workflow-stages" role="list">
-                    <li class="workflow-stage">
+                <ol class="workflow-stages" data-motion-group role="list">
+                    <li class="workflow-stage" data-motion-item>
                         <div class="workflow-stage-meta">
                             <span class="workflow-number">01</span>
                             <span class="workflow-label">BLUEPRINT</span>
@@ -97,7 +99,7 @@
                         </div>
                         <span class="workflow-accent" aria-hidden="true"></span>
                     </li>
-                    <li class="workflow-stage">
+                    <li class="workflow-stage" data-motion-item>
                         <div class="workflow-stage-meta">
                             <span class="workflow-number">02</span>
                             <span class="workflow-label">EXECUTE</span>
@@ -108,7 +110,7 @@
                         </div>
                         <span class="workflow-accent" aria-hidden="true"></span>
                     </li>
-                    <li class="workflow-stage">
+                    <li class="workflow-stage" data-motion-item>
                         <div class="workflow-stage-meta">
                             <span class="workflow-number">03</span>
                             <span class="workflow-label">VALIDATE</span>
@@ -119,7 +121,7 @@
                         </div>
                         <span class="workflow-accent" aria-hidden="true"></span>
                     </li>
-                    <li class="workflow-stage">
+                    <li class="workflow-stage" data-motion-item>
                         <div class="workflow-stage-meta">
                             <span class="workflow-number">04</span>
                             <span class="workflow-label">REFINE</span>
@@ -130,7 +132,7 @@
                         </div>
                         <span class="workflow-accent" aria-hidden="true"></span>
                     </li>
-                    <li class="workflow-stage workflow-stage-deploy">
+                    <li class="workflow-stage workflow-stage-deploy" data-motion-item>
                         <div class="workflow-stage-meta">
                             <span class="workflow-number">05</span>
                             <span class="workflow-label">SHIP</span>
@@ -142,7 +144,7 @@
                         <span class="workflow-accent" aria-hidden="true"></span>
                     </li>
                 </ol>
-                <div class="workflow-callout">
+                <div class="workflow-callout" data-motion-group data-motion-item>
                     <span class="workflow-callout-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18v3h7v-5a7 7 0 1 0-12-5l-2 3h3v4h4Z"/>
@@ -155,13 +157,13 @@
         </section>
         <section class="experience-beyond-code" aria-labelledby="experience-heading">
             <div class="experience-inner">
-                <div class="experience-heading">
-                    <p class="experience-eyebrow">// MULTIDISCIPLINARY BACKGROUND</p>
-                    <h2 id="experience-heading">Experience Beyond the Code</h2>
-                    <p class="experience-description">Six years of professional IT experience spanning software development, enterprise software configuration, systems reliability, data operations, and technical training. A multidisciplinary background that informs how I build, support, and maintain software.</p>
+                <div class="experience-heading" data-motion-group>
+                    <p class="experience-eyebrow" data-motion-item>// MULTIDISCIPLINARY BACKGROUND</p>
+                    <h2 id="experience-heading" data-motion-item>Experience Beyond the Code</h2>
+                    <p class="experience-description" data-motion-item>Six years of professional IT experience spanning software development, enterprise software configuration, systems reliability, data operations, and technical training. A multidisciplinary background that informs how I build, support, and maintain software.</p>
                 </div>
-                <div class="experience-grid">
-                    <article class="experience-card">
+                <div class="experience-grid" data-motion-group>
+                    <article class="experience-card" data-motion-item>
                         <div class="experience-card-heading">
                             <p class="experience-category">OPERATIONAL STABILITY</p>
                             <span class="experience-icon" aria-hidden="true">
@@ -177,7 +179,7 @@
                             <li>Systems Support</li>
                         </ul>
                     </article>
-                    <article class="experience-card">
+                    <article class="experience-card" data-motion-item>
                         <div class="experience-card-heading">
                             <p class="experience-category">DATA &amp; SYSTEMS OPERATIONS</p>
                             <span class="experience-icon" aria-hidden="true">
@@ -193,7 +195,7 @@
                             <li>Database Operations</li>
                         </ul>
                     </article>
-                    <article class="experience-card">
+                    <article class="experience-card" data-motion-item>
                         <div class="experience-card-heading">
                             <p class="experience-category">KNOWLEDGE &amp; COLLABORATION</p>
                             <span class="experience-icon" aria-hidden="true">
@@ -209,7 +211,7 @@
                             <li>Technical Communication</li>
                         </ul>
                     </article>
-                    <article class="experience-card">
+                    <article class="experience-card" data-motion-item>
                         <div class="experience-card-heading">
                             <p class="experience-category">APPLICATION DELIVERY</p>
                             <span class="experience-icon" aria-hidden="true">
@@ -230,14 +232,14 @@
         </section>
         <section class="skills-in-action" id="projects" aria-labelledby="skills-projects-heading">
             <div class="skills-projects-inner">
-                <div class="skills-projects-heading">
-                    <p class="skills-projects-eyebrow">// Applied Engineering</p>
-                    <h2 id="skills-projects-heading">Skills in Action</h2>
-                    <p class="skills-projects-description">Selected applications demonstrating how I apply technologies and engineering practices to real-world projects.</p>
+                <div class="skills-projects-heading" data-motion-group>
+                    <p class="skills-projects-eyebrow" data-motion-item>// Applied Engineering</p>
+                    <h2 id="skills-projects-heading" data-motion-item>Skills in Action</h2>
+                    <p class="skills-projects-description" data-motion-item>Selected applications demonstrating how I apply technologies and engineering practices to real-world projects.</p>
                 </div>
                 <div class="skills-projects-grid">
                     <% for (const [index, project] of skillsProjects.slice(0, 2).entries()) { %>
-                        <article class="skills-project-card" aria-labelledby="project-<%= project.id %>">
+                        <article class="skills-project-card" data-motion-group data-motion-item aria-labelledby="project-<%= project.id %>">
                             <div class="skills-project-info">
                                 <div class="skills-project-meta">
                                     <span class="skills-project-number">Project <%= String(index + 1).padStart(2, '0') %></span>

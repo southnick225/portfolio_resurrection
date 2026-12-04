@@ -11,10 +11,10 @@
 .about-eyebrow { margin: 0 0 24px; color: var(--about-primary); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
 .about-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
 .about-introduction { min-width: 0; }
-.about-role { margin: 0 0 20px; color: var(--about-primary); font: 500 20px/28px "Sora", sans-serif; letter-spacing: -0.015em; }
+.about-role { margin: 0 0 20px; color: var(--color-text-primary); font: 500 20px/28px "Sora", sans-serif; letter-spacing: -0.015em; }
+.about-role-highlight { color: var(--about-primary); }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .about-role {
-    width: fit-content;
+  .about-role-highlight {
     background: linear-gradient(90deg, #0F97FF, var(--about-primary));
     -webkit-background-clip: text;
     background-clip: text;
@@ -22,7 +22,7 @@
   }
 }
 @media (forced-colors: active) {
-  .about-role { background: none; color: CanvasText; }
+  .about-role, .about-role-highlight { background: none; color: CanvasText; }
 }
 .about-narrative { display: flex; flex-direction: column; gap: 16px; color: var(--about-muted); font-size: 18px; line-height: 28px; letter-spacing: -0.005em; }
 .about-narrative p { margin: 0; }
@@ -209,7 +209,7 @@
   .current-focus-socials a:hover { color: var(--about-accent); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .current-focus-button { transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+  .current-focus-button { transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform var(--motion-duration-fast) var(--motion-ease-standard); }
   .current-focus-socials a { transition: color 200ms ease; }
 }
 @media (max-width: 1023px) {
@@ -224,4 +224,44 @@
   .current-focus-actions { flex-direction: column; }
   .current-focus-button { flex: 0 1 auto; min-height: 48px; padding-inline: 16px; font-size: 14px; }
   .current-focus-socials { gap: 12px; }
+}
+
+/* Match the shared Projects/Skills entrance vocabulary without new effects. */
+.about-page { --motion-enter-duration: var(--motion-duration-slow); --motion-enter-distance: var(--motion-distance-sm); --motion-enter-stagger: var(--motion-stagger-normal); }
+@media (max-width: 767px) {
+  .about-page { --motion-enter-duration: var(--motion-duration-moderate); --motion-enter-stagger: var(--motion-stagger-fast); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .current-focus-button:not([aria-busy="true"]):hover { transform: translateY(calc(var(--motion-distance-xs) / -2)); }
+  }
+  /* Visual feedback also applies to the unavailable resume without enabling it. */
+  .current-focus-button:not([aria-busy="true"]):active { transform: scale(var(--motion-scale-press)); transition-duration: 0s; }
+}
+
+/* Full-width travel is an intentional exception for the journey sequence. */
+.about-page main { overflow-x: clip; }
+.journey-timeline {
+  --journey-enter-distance: var(--motion-distance-offscreen);
+  --motion-enter-duration: calc(var(--motion-duration-entrance) + var(--motion-duration-normal));
+  --motion-enter-ease: var(--motion-ease-standard);
+}
+.journey-milestone:nth-child(odd) .journey-card { --motion-enter-offset-x: calc(-1 * var(--journey-enter-distance)); }
+.journey-milestone:nth-child(even) .journey-card { --motion-enter-offset-x: var(--journey-enter-distance); }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-card.motion-enter { animation-name: motion-fade-horizontal; }
+}
+@media (max-width: 767px) {
+  .journey-timeline { --motion-enter-duration: var(--motion-duration-entrance); }
+}
+
+/* Reuse the vertical entrance with a negative offset for a drop from above. */
+.about-profile-body {
+  --motion-enter-distance: calc(-1 * var(--motion-distance-offscreen-block) - 100%);
+  --motion-enter-duration: var(--motion-duration-entrance);
+  --motion-enter-ease: var(--motion-ease-standard);
+}
+@media (max-width: 767px) {
+  .about-profile-body { --motion-enter-duration: var(--motion-duration-slow); }
 }

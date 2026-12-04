@@ -16,7 +16,9 @@ if (projectFilters) {
             candidate.setAttribute('aria-pressed', String(candidate === button));
         }
         for (const card of cards) {
-            card.hidden = filter !== 'all' && !card.dataset.categories.split(' ').includes(filter);
+            const shouldHide = filter !== 'all' && !card.dataset.categories.split(' ').includes(filter);
+            if (shouldHide) card.classList.remove('motion-enter');
+            card.hidden = shouldHide;
         }
         const visibleCount = cards.filter((card) => !card.hidden).length;
         emptyState.hidden = visibleCount !== 0;
