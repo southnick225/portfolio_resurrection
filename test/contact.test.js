@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import ejs from 'ejs';
+import app from '../src/app.js';
 import contact from '../data/contact.json' with { type: 'json' };
 import { navigationLinks } from '../data/navigation.js';
 import { getMetadata } from '../src/config/seo.js';
@@ -13,6 +14,7 @@ const renderContact = (address) => ejs.renderFile(template, {
         channels: contact.channels.map(channel => channel.id === 'email' ? { ...channel, address } : channel)
     },
     navigationLinks,
+    socialLinks: app.locals.socialLinks,
     activeNav: 'contact',
     metadata: getMetadata('contact')
 });
@@ -52,5 +54,27 @@ test('LinkedIn and GitHub cards link to the configured profiles in a new tab', a
         assert.ok(card.includes(`href="${channel.url}" target="_blank" rel="noopener noreferrer"`));
         assert.match(card, /opens in a new tab/);
         assert.doesNotMatch(card, /aria-disabled="true"/);
+    }
+});
+
+
+test('footer and About social links reuse Contact profile URLs and open new tabs', async () => {
+    const locals = {
+        navigationLinks,
+        socialLinks: app.locals.socialLinks,
+        activeNav: 'about',
+        metadata: getMetadata('about')
+    };
+    const html = await ejs.renderFile(fileURLToPath(new URL('../src/views/pages/aboutPage.ejs', import.meta.url)), locals);
+    for (const id of ['github', 'linkedin']) {
+        const url = contact.channels.find(channel => channel.id === id).url;
+        assert.equal(app.locals.socialLinks[id], url);
+        const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map(match => match[0]).filter(anchor => anchor.includes(`href="${url}"`));
+        assert.equal(anchors.length, 2);
+        for (const anchor of anchors) {
+            assert.match(anchor, /target="_blank" rel="noopener noreferrer"/);
+            assert.match(anchor, /opens in a new tab/);
+            assert.doesNotMatch(anchor, /aria-disabled/);
+        }
     }
 });

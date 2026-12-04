@@ -3,11 +3,16 @@ import path from 'node:path';
 import routes from './routes/index.js';
 import { getMetadata } from './config/seo.js';
 import { navigationLinks } from '../data/navigation.js';
+import contact from '../data/contact.json' with { type: 'json' };
 
 const app = express();
 
 //allows every ejs template to acces these properties without explicitly passing through the res.render()
 app.locals.navigationLinks = navigationLinks;
+app.locals.socialLinks = {
+    github: contact.channels.find(channel => channel.id === 'github')?.url,
+    linkedin: contact.channels.find(channel => channel.id === 'linkedin')?.url
+};
 app.locals.activeNav = null;
 app.locals.metadata = getMetadata();
 
