@@ -285,7 +285,7 @@ Do not automatically create Git commits unless explicitly requested.
 
 - `src/public/css/theme.css` is the single source of truth for motion tokens: `--motion-duration-*`, `--motion-ease-*`, `--motion-distance-*`, `--motion-stagger-*`, and `--motion-scale-*`. Reuse these values rather than duplicating numerical definitions in documentation, CSS, or JavaScript. Define any necessary new tokens there and explain exceptions.
 - Existing CSS and JavaScript implementations are the source of truth for behavior. Inspect affected components before extending them:
-  - `src/public/css/motion.css` provides reusable CSS entrance keyframes and the `.motion-enter` utility. Homepage sequence order and responsive token combinations live in `src/public/css/homepage.css`; general scroll reveals remain pending.
+  - `src/public/css/motion.css` provides reusable CSS entrance keyframes and the `.motion-enter` utility. Homepage sequence order and responsive token combinations live in `src/public/css/homepage.css`. `src/public/js/motion.js` provides one-time observed group entrances through `data-motion-group` and `data-motion-item`, currently used on Projects.
   - `src/public/css/skills-project-preview.css` provides shared project-action transitions.
   - `src/public/css/header.css` and `src/public/js/header.js` own menu-icon transitions and navigation visibility/focus behavior; `src/public/css/footer.css` owns footer transitions.
   - `src/public/css/hero-grid.css` and `src/public/js/hero-grid.js` own the decorative hero grid, including visibility, reduced-motion, and lifecycle handling. Its observer is not a general scroll-reveal utility.
@@ -314,14 +314,14 @@ Do not automatically create Git commits unless explicitly requested.
 
 The token vocabulary exists, but existing effects still contain local timing, easing, and movement values. The hero grid and several page effects recur decoratively. These are inconsistencies to review when those effects are in scope, not authorization to change them now.
 
-Homepage hero entrances, stagger order, and responsive token combinations are implemented in `src/public/css/motion.css` and `src/public/css/homepage.css`. General scroll reveals remain unimplemented. Preserve their pending requirements:
+Homepage hero entrances, stagger order, and responsive token combinations are implemented in `src/public/css/motion.css` and `src/public/css/homepage.css`. Projects category filters and the Engineering Philosophy section use the shared observer with page-specific responsive tokens in `src/public/css/projectsPage.css`. Broader section reveals remain pending; preserve these specifications for future implementations:
 
 - Desktop reveals: approximately 450ms; translation 16–24px; stagger 80–100ms.
 - Tablet reveals: 350–450ms; translation 12–16px; stagger 60–80ms.
 - Mobile reveals: approximately 350ms; translation 8–12px; stagger approximately 60ms. Avoid heavy parallax and continuous decorative motion.
 - Keep coordinated hero entrances preferably under one second and card hover lifts typically within the extra-small distance token.
 
-These scroll-reveal combinations are not yet encoded in CSS; their intermediate distances are not existing tokens. When implementing them, centralize any required values in `src/public/css/theme.css` and replace these pending numerical specifications with references. Approved patterns are options, not claims of existing infrastructure.
+These broader section-reveal combinations are not yet encoded in CSS; their intermediate distances are not existing tokens. When implementing them, centralize any required values in `src/public/css/theme.css` and replace these pending numerical specifications with references. Approved patterns are options, not claims of existing infrastructure.
 
 ### Incremental Implementation Workflow
 
