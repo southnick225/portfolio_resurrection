@@ -12,17 +12,18 @@
     <link rel="stylesheet" href="/css/contactPage.css">
     <link rel="stylesheet" href="/css/footer.css">
     <script src="/js/header.js" defer></script>
+    <script src="/js/motion.js" defer></script>
 </head>
 <body class="contact-page">
     <%- include('../partials/header') %>
     <main class="contact-main">
-        <section class="contact-hero" aria-labelledby="contact-heading">
-            <h1 id="contact-heading">Let's Build <span class="contact-highlight">Something Great.</span></h1>
-            <p>I'm open to software engineering opportunities, meaningful collaborations, and conversations about building impactful software. If you're looking for a developer who brings technical versatility, curiosity, and a practical approach to problem-solving, I'd love to connect.</p>
+        <section class="contact-hero" data-motion-group aria-labelledby="contact-heading">
+            <h1 id="contact-heading" data-motion-item>Let's Build <span class="contact-highlight">Something Great.</span></h1>
+            <p data-motion-item>I'm open to software engineering opportunities, meaningful collaborations, and conversations about building impactful software. If you're looking for a developer who brings technical versatility, curiosity, and a practical approach to problem-solving, I'd love to connect.</p>
         </section>
         <section class="contact-channels" aria-label="Contact channels">
             <% for (const channel of contact.channels) { %>
-                <article class="contact-card" aria-labelledby="contact-<%= channel.id %>">
+                <article class="contact-card" data-motion-group data-motion-item aria-labelledby="contact-<%= channel.id %>">
                     <div class="contact-card-top">
                         <span class="contact-icon"><%- include('../partials/contact-icon', { icon: channel.id }) %></span>
                     </div>
@@ -36,18 +37,18 @@
                 </article>
             <% } %>
         </section>
-        <section class="contact-availability" aria-labelledby="availability-heading">
-            <div class="contact-availability-heading">
+        <section class="contact-availability" data-motion-group aria-labelledby="availability-heading">
+            <div class="contact-availability-heading" data-motion-item>
                 <h2 id="availability-heading"><span class="contact-status-dot" aria-hidden="true"></span><%= contact.availability.title %></h2>
                 <span class="contact-status-badge"><%= contact.availability.badge %></span>
             </div>
-            <p class="contact-availability-description"><%= contact.availability.description %></p>
-            <dl class="contact-preferences">
-                <div>
+            <p class="contact-availability-description" data-motion-item><%= contact.availability.description %></p>
+            <dl class="contact-preferences" data-motion-group>
+                <div data-motion-item>
                     <dt><%- include('../partials/contact-icon', { icon: 'roles' }) %> PREFERRED ROLES</dt>
                     <dd><strong><%= contact.availability.roles %></strong><span><%= contact.availability.rolesDescription %></span><span><%= contact.availability.technologies %></span></dd>
                 </div>
-                <div>
+                <div data-motion-item>
                     <dt><%- include('../partials/contact-icon', { icon: 'location' }) %> WORK ARRANGEMENTS</dt>
                     <dd><strong><%= contact.availability.workplace %></strong><span><%= contact.availability.workplaceDetail %></span><span><%= contact.availability.workplaceSupportingText %></span></dd>
                 </div>
