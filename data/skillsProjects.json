@@ -26,7 +26,7 @@
     "categories": [
       "full-stack"
     ],
-    "imageUrl": "",
+    "imageUrl": "/images/social-preview.webp",
     "caseStudy": {
       "overview": [
         "This portfolio brings project work, technical skills, and professional experience together in a single server-rendered application. Its shared navigation and reusable EJS partials keep the experience consistent across pages.",
