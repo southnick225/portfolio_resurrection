@@ -4,5 +4,5 @@ export const navigationLinks = [
     { id: 'skills', label: 'Skills', href: '/skills' },
     { id: 'about', label: 'About', href: '/about' },
     { id: 'contact', label: 'Contact', href: '/contact' },
-    { id: 'resume', label: 'Resume', href: null }
+    { id: 'resume', label: 'Résumé', href: '/documents/nicholas-taylor-resume.pdf' }
 ];

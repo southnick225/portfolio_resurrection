@@ -1,6 +1,7 @@
 <a class="<%= linkClass %>"
     <% if (item.href) { %>
         href="<%= item.href %>"
+        <% if (item.id === 'resume') { %>target="_blank" rel="noopener noreferrer" aria-label="Résumé (PDF, opens in a new tab)"<% } %>
         <% if (item.id === activeNav) { %>aria-current="page"<% } %>
     <% } else { %>
         role="link" aria-disabled="true" title="<%= item.label %> coming soon"

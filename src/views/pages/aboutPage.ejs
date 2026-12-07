@@ -210,7 +210,7 @@
                 </div>
                 <div class="current-focus-actions" data-motion-group data-motion-item role="group" aria-label="Explore my work">
                     <a class="current-focus-button current-focus-primary" href="/projects">View My Projects</a>
-                    <a class="current-focus-button current-focus-secondary" role="link" aria-disabled="true" title="Résumé download coming soon">
+                    <a class="current-focus-button current-focus-secondary" href="<%= navigationLinks.find(item => item.id === 'resume').href %>" target="_blank" rel="noopener noreferrer" aria-label="Download Résumé (PDF, opens in a new tab)">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
                         Download Résumé
                     </a>
