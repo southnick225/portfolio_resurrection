@@ -49,15 +49,15 @@
   },
   {
     "id": 2,
-    "title": "Full-Stack Business Application",
-    "description": "A planned full-stack business application designed to demonstrate application architecture, authentication, data management, and practical business workflows.",
+    "title": "Client Operations Platform",
+    "description": "A full-stack business application designed to demonstrate application architecture, authentication, data management, and practical business workflows.",
     "status": "Planned / In Development",
     "technologies": [
       "Angular",
       "TypeScript",
       "Node.js",
       "Express",
-      "MongoDB"
+      "PostgreSQL"
     ],
     "actions": [
       {
@@ -78,8 +78,8 @@
     "imageUrl": "",
     "caseStudy": {
       "overview": [
-        "This planned business application will explore how a full-stack system can support practical business workflows. The intended scope includes authentication, data management, and a clear separation of frontend and backend responsibilities.",
-        "The proposed stack combines Angular and TypeScript with Node.js, Express, and MongoDB. Capabilities and implementation details will be updated as development progresses; they describe intended work rather than completed functionality."
+        "Client Operations Platform is a planned application for small service businesses to organize client information and manage the work associated with each relationship. It will explore how a single system can make day-to-day operations easier to track.",
+        "The proposed full-stack build uses Angular and TypeScript with Node.js, Express, and MongoDB. Features and implementation details will be refined as the project develops."
       ],
       "keyCapabilities": [
         "Planned: user authentication and access control",
@@ -87,12 +87,12 @@
         "Planned: practical business workflows",
         "Planned: Angular frontend with an Express backend"
       ],
-      "version": null,
+      "version": "1.0.0",
       "development": "Independent Project",
       "role": "Full-Stack Developer",
       "projectType": "Business Application",
-      "applicationType": "Planned Full-Stack Web App",
-      "runtime": "Node.js (planned)",
+      "applicationType": "Client Server App",
+      "runtime": "Node.js",
       "category": "Full-Stack Business"
     }
   }
