@@ -8,7 +8,7 @@ A developer portfolio intended to showcase software engineering experience, tech
 
 | Technology | Current usage |
 | --- | --- |
-| Node.js | Runtime; Node.js 24 recommended for local development. No Node.js version is pinned. |
+| Node.js | Runtime; Node.js 24 selected in `.nvmrc` for local development. |
 | JavaScript | ES modules (`"type": "module"`). |
 | Express | HTTP server framework; manifest range `^5.3.0`, lockfile version `5.3.0`. |
 | EJS | Configured template engine; manifest range `^7.0.2`, lockfile version `7.0.2`. Renders all page routes, shared partials, and HTML error pages. |
@@ -67,7 +67,7 @@ The app is exported separately from the server entry point. The app mounts `src/
 
 ## Installation and local development
 
-Prerequisites: Node.js 24 (recommended) and npm.
+Prerequisites: Node.js 24 and npm. If you use nvm, run `nvm install` and `nvm use` from the project root to install and select the version in `.nvmrc`.
 
 TODO: Add the repository URL. Clone the repository, then run these commands from its root:
 
