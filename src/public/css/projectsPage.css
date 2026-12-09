@@ -111,7 +111,7 @@
 }
 .project-info h2 a:focus-visible { background-size: 100% 2px; }
 /* Cancel the shared hover transform before opting into capable-device movement. */
-.projects-page .skills-project-action:hover { transform: none; }
+.projects-page .skills-project-action[href]:hover { transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover .project-info h2 a { background-size: 100% 2px; }
 }
@@ -123,10 +123,9 @@
       transform var(--motion-duration-fast) var(--motion-ease-standard);
   }
   @media (hover: hover) and (pointer: fine) {
-    .projects-page .skills-project-action:hover { transform: translateY(calc(var(--motion-distance-xs) / -2)); }
+    .projects-page .skills-project-action[href]:hover { transform: translateY(calc(var(--motion-distance-xs) / -2)); }
   }
-  /* Placeholders intentionally receive visual feedback without becoming links. */
-  .projects-page .skills-project-action:active { transform: scale(var(--motion-scale-press)); transition-duration: 0s; }
+  .projects-page .skills-project-action[href]:active { transform: scale(var(--motion-scale-press)); transition-duration: 0s; }
 }
 @media (max-width: 767px) {
   .projects-page { --motion-enter-duration: var(--motion-duration-moderate); --motion-enter-stagger: var(--motion-stagger-fast); }
