@@ -26,7 +26,6 @@
 .case-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 18px 24px; background: #252a33; text-align: center; }
 .case-metrics dt, .case-details h3 { margin: 0 0 6px; color: var(--color-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 .case-metrics dd { margin: 0; font-size: 14px; font-weight: 500; }
-.case-metrics > :last-child dd { color: var(--header-primary); }
 .case-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr); gap: 40px; align-items: start; }
 .case-eyebrow { margin: 0 0 20px; color: var(--header-primary); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .case-overview h2 { margin: 0 0 20px; font: 600 32px/40px 'Sora', sans-serif; letter-spacing: -.02em; }
@@ -41,7 +40,8 @@
 .case-specs div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; padding: 10px 0; font-size: 12px; line-height: 20px; }
 .case-specs dt { color: var(--color-text-secondary); }
 .case-specs dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
-.case-specs div:last-child dd { color: var(--header-primary); }
+.case-status-value { color: var(--color-warning); }
+.case-status-value-live { color: var(--color-success); }
 .case-technologies, .case-capabilities { border-top: 1px solid #404753; padding-top: 12px; margin-top: 16px; }
 .case-details ul { list-style: none; padding: 0; margin: 0; }
 .case-technologies ul { display: flex; flex-wrap: wrap; gap: 6px; }

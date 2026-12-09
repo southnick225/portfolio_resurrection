@@ -40,7 +40,7 @@
             </div>
             <dl class="case-metrics">
                 <% for (const [label, value] of [['Role', project.caseStudy.role], ['Project Type', project.caseStudy.projectType], ['Development', project.caseStudy.development], ['Status', project.status]]) { %>
-                    <div><dt><%= label %></dt><dd><%= value %></dd></div>
+                    <div><dt><%= label %></dt><dd<% if (label === 'Status' || label === 'Current Status') { %> class="case-status-value<%= project.status === 'Live Production' ? ' case-status-value-live' : '' %>"<% } %>><%= value %></dd></div>
                 <% } %>
             </dl>
         </section>
@@ -54,7 +54,7 @@
                 <div class="case-details-heading"><h2 id="details-title"><span aria-hidden="true">☷</span> Project Details</h2><span class="case-version"><%= project.caseStudy.version ? `v${project.caseStudy.version}` : 'Unreleased' %></span></div>
                 <dl class="case-specs">
                     <% for (const [label, value] of [['Category', project.caseStudy.category], ['Developer Role', project.caseStudy.role], ['Application Type', project.caseStudy.applicationType], ['Runtime Engine', project.caseStudy.runtime], ['Development', project.caseStudy.development], ['Current Status', project.status]]) { %>
-                        <div><dt><%= label %></dt><dd><%= value %></dd></div>
+                        <div><dt><%= label %></dt><dd<% if (label === 'Status' || label === 'Current Status') { %> class="case-status-value<%= project.status === 'Live Production' ? ' case-status-value-live' : '' %>"<% } %>><%= value %></dd></div>
                     <% } %>
                 </dl>
                 <section class="case-technologies" aria-labelledby="technologies-title"><h3 id="technologies-title">Technologies</h3><ul><% for (const technology of project.technologies) { %><li><%= technology %></li><% } %></ul></section>
