@@ -27,7 +27,7 @@
 .project-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 32px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); box-shadow: 0 4px 10px rgb(0 0 0 / 10%); transition: border-color 200ms, box-shadow 200ms; }
 .project-info { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .project-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--color-text-secondary); font: 500 12px/20px ui-monospace, monospace; }
-.project-status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid rgb(15 151 255 / 30%); border-radius: 999px; color: var(--color-primary-hover); background: rgb(15 151 255 / 10%); }
+.project-status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid rgb(245 158 11 / 20%); border-radius: 999px; color: var(--color-warning); background: rgb(245 158 11 / 10%); }
 .project-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 .project-status-live { color: #4edea3; border-color: rgb(16 185 129 / 30%); background: rgb(16 185 129 / 10%); }
 .project-info h2 { margin: 0; font: 700 24px/32px "Sora", sans-serif; letter-spacing: -.02em; color: var(--color-text-primary); }
