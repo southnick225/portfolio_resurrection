@@ -7,6 +7,8 @@
 .case-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 4px; background: #1b2028; color: var(--header-primary); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .case-status::before { content: ''; width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--color-primary); }
 .case-status-live::before { background: var(--color-success); }
+.case-status:not(.case-status-live) { border: 1px solid rgb(245 158 11 / 20%); background: rgb(245 158 11 / 10%); color: var(--color-warning); }
+.case-status:not(.case-status-live)::before { background: currentColor; }
 .case-hero h1 { max-width: 1000px; margin: 20px 0; font: 700 56px/1.15 'Sora', sans-serif; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .case-summary { max-width: 800px; margin: 0; color: var(--header-muted); font-size: 18px; line-height: 30px; }
 .case-actions { margin: 24px 0 40px; }
