@@ -310,18 +310,18 @@ Do not automatically create Git commits unless explicitly requested.
 - Prevent layout shifts, horizontal overflow, artificial delays, and regressions to LCP, CLS, or INP. Adapt to device performance rather than assuming a fixed frame rate.
 - Unless explicitly requested and approved, avoid scroll hijacking or forced scrolling, custom cursors, excessive bouncing/spinning/elasticity, aggressive parallax or zoom, distracting infinite effects, excessive simultaneous animation, artificial loaders, and blocking page transitions. Accessibility and content visibility remain requirements.
 
-### Implementation Gaps and Pending Specifications
+### Implementation Status and Future Specifications
 
 The token vocabulary exists, but existing effects still contain local timing, easing, and movement values. The hero grid and several page effects recur decoratively. These are inconsistencies to review when those effects are in scope, not authorization to change them now.
 
-Homepage hero entrances, stagger order, and responsive token combinations are implemented in `src/public/css/motion.css` and `src/public/css/homepage.css`. Projects, Skills, About, and Contact use the shared observer with responsive token combinations in their corresponding page stylesheets. Broader section reveals remain pending; preserve these specifications for future implementations:
+Homepage hero entrances, stagger order, and responsive token combinations are implemented in `src/public/css/motion.css` and `src/public/css/homepage.css`. Projects, Skills, About, and Contact use the shared observer with responsive token combinations in their corresponding page stylesheets. Page-specific section and card reveals are implemented. Their current behavior is defined by the shared utilities and page stylesheets. Preserve the following guidance for additional reveal variants; it is not a description of every existing animation:
 
 - Desktop reveals: approximately 450ms; translation 16–24px; stagger 80–100ms.
 - Tablet reveals: 350–450ms; translation 12–16px; stagger 60–80ms.
 - Mobile reveals: approximately 350ms; translation 8–12px; stagger approximately 60ms. Avoid heavy parallax and continuous decorative motion.
 - Keep coordinated hero entrances preferably under one second and card hover lifts typically within the extra-small distance token.
 
-These broader section-reveal combinations are not yet encoded in CSS; their intermediate distances are not existing tokens. When implementing them, centralize any required values in `src/public/css/theme.css` and replace these pending numerical specifications with references. Approved patterns are options, not claims of existing infrastructure.
+These additional reveal combinations are not all encoded as reusable presets; some intermediate distances are not existing tokens. When implementing them, centralize any required values in `src/public/css/theme.css` and replace these pending numerical specifications with references. Approved patterns are options, not claims of existing infrastructure.
 
 ### Incremental Implementation Workflow
 

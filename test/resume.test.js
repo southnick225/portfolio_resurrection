@@ -10,13 +10,13 @@ test('resume CTAs open the same served PDF in a new tab', async t => {
     t.after(() => new Promise(resolve => server.close(resolve)));
     const base = `http://127.0.0.1:${server.address().port}`;
     const resume = navigationLinks.find(item => item.id === 'resume');
-    assert.equal(resume.href, '/documents/resume.pdf');
+    assert.equal(resume.href, '/documents/nicholas-taylor-resume.pdf');
     const response = await fetch(`${base}${resume.href}`);
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /^application\/pdf/);
     assert.match(await response.text(), /^%PDF-/);
     const html = await (await fetch(`${base}/about`)).text();
-    const links = [...html.matchAll(/<a\b[^>]*href="\/documents\/resume\.pdf"[^>]*>/g)];
+    const links = [...html.matchAll(/<a\b[^>]*href="\/documents\/nicholas-taylor-resume\.pdf"[^>]*>/g)];
     assert.equal(links.length, 3); // Desktop header, mobile menu, About CTA.
     for (const [link] of links) {
         assert.match(link, /target="_blank" rel="noopener noreferrer"/);

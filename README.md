@@ -2,7 +2,7 @@
 
 A developer portfolio intended to showcase software engineering experience, technical skills, and full-stack projects. Built around an Express backend with EJS as the server-rendered presentation layer.
 
-**Status:** Early development. The homepage renders a responsive header and animated hero with Nick Taylor branding. Skills, About, and Contact pages are implemented; unconfigured external destinations remain unavailable.
+**Status:** The homepage, Projects, project case studies, Skills, About, and Contact pages are implemented with responsive EJS layouts and accessible motion. Contact/profile links and résumé navigation are configured; project demo/source actions remain unavailable. Render deployment has not been verified.
 
 ## Tech stack
 
@@ -11,8 +11,8 @@ A developer portfolio intended to showcase software engineering experience, tech
 | Node.js | Runtime; Node.js 24 recommended for local development. No Node.js version is pinned. |
 | JavaScript | ES modules (`"type": "module"`). |
 | Express | HTTP server framework; manifest range `^5.3.0`, lockfile version `5.3.0`. |
-| EJS | Configured template engine; manifest range `^7.0.2`, lockfile version `7.0.2`. Renders the homepage and shared header partial. |
-| HTML and CSS | Responsive header styles, theme variables, and shared EJS head/error templates. |
+| EJS | Configured template engine; manifest range `^7.0.2`, lockfile version `7.0.2`. Renders all page routes, shared partials, and HTML error pages. |
+| HTML and CSS | Responsive page/component styles, theme and motion tokens, and reusable EJS partials. |
 | npm | Dependency management and development scripts. |
 
 Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed application dependency.
@@ -21,19 +21,20 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 
 - `GET /projects/:id` renders a responsive project case study from `data/skillsProjects.json`, with overview, preview, project details, technologies, capabilities, and configured external actions. Entire project cards on `/projects` and in Skills in Action on `/skills` link to their case studies, while Live Demo and GitHub Source remain separate actions.
 
-- `GET /projects` renders the responsive projects showcase with projects from `data/skillsProjects.json`, shared image previews, category filters, and engineering principles. Desktop content is shared across tablet and mobile; project destinations and production metrics remain design placeholders. The shared header marks Projects current.
+- `GET /projects` renders the responsive projects showcase with projects from `data/skillsProjects.json`, shared image previews, category filters, and engineering principles. Desktop content is shared across tablet and mobile; project demo/source destinations remain unconfigured, and status labels are presentation content rather than deployment verification. The shared header marks Projects current.
 - `GET /contact` renders a responsive contact hero, Email/LinkedIn/GitHub cards, and an availability panel based on the desktop, tablet, and mobile contact designs. Shared navigation and the homepage Contact Me button link to the page. Configure the email channel’s `address`, other channel URLs/labels, and availability copy in `data/contact.json`. The email card supports mailto navigation and a separate copy button with two-second feedback; null URLs on other channels render unavailable links. No contact form or message delivery service is implemented.
 
 - `GET /skills` renders the Technologies & Capabilities hero with a subtle blue-to-cyan glow and four Engineering Capabilities cards. Capability cards use two columns on desktop/tablet and stack on mobile. Modern Development Workflow presents five stages and an AI-assisted workflow callout. Experience Beyond the Code adds four background cards with skill tags. Skills in Action renders two project cards with technology tags, image previews, and Live Demo/GitHub Source buttons that remain unavailable until their URLs are configured.
-- Header and About résumé CTAs open `/documents/resume.pdf` in a new tab. The current PDF is an explicit placeholder; replace `src/public/documents/resume.pdf` with your updated résumé to activate the real document without changing any links.
+- Header, mobile-menu, and About résumé CTAs share `/documents/nicholas-taylor-resume.pdf`, configured in `data/navigation.js`, and open it in a new tab. Replace `src/public/documents/nicholas-taylor-resume.pdf` to update the served document without changing the links.
 - `GET /about` renders the responsive professional-background hero with introductory copy and a terminal-style profile card. Desktop styling is shared across screen sizes; My Journey adds a five-milestone career timeline; How I Approach Engineering adds a philosophy panel and three core principles; Beyond the Code adds three personal-interest cards; What I’m Building Today presents current goals and project/résumé actions. The About page includes the shared responsive footer.
-- `data/skillsProjects.json` supplies all Projects page records and the first two Skills in Action records. Each record has a `categories` array for Projects filters; statuses are reference copy, not verified deployment state. Add projects only in this JSON file by copying an existing record, retaining every field, and updating its content. Set `imageUrl` to an image path or URL, or leave it empty for a placeholder; see [Project data](docs/architecture.md#project-data) for its fields.
+- `data/skillsProjects.json` supplies all Projects page records and the first two Skills in Action records. Each record has a `categories` array for Projects filters; statuses are reference copy, not verified deployment state. Add projects only in this JSON file by copying an existing record, retaining every field, and updating its content. Set `imageUrl` to a public URL path or image URL, or leave it empty for a placeholder. The first project uses `/images/social-preview.webp`; see [Project data](docs/architecture.md#project-data) for its fields.
 
 - `GET /` returns HTTP 200 with an EJS-rendered homepage with a responsive hero.
 - Desktop and tablet share an 80px header; mobile uses a 64px header below 768px with an accessible dropdown.
-- An initials logo and a local black-and-white profile photo appear in the header. Future navigation links are marked unavailable.
-- Hero with availability badge, headline, responsive action placeholders, and engineering metrics adapted from the design references.
+- The shared header provides Home, Projects, Skills, About, Contact, and Résumé navigation. Local WebP assets supply the desktop/tablet avatar and mobile portrait.
+- Homepage hero with an availability badge, headline, responsive description, View Projects (`/projects`) and Contact Me (`/contact`) actions, a decorative image, and animated grid background. No featured-project section or engineering metrics are currently rendered.
 - Shared responsive footer on all pages, with branding, GitHub/LinkedIn profile links sharing the Contact page configuration and opening in new tabs, and a dynamic copyright year on desktop and tablet. Fixed mobile navigation links Overview (`/`), Projects (`/projects`), Stack (`/skills`), About (`/about`), and Connect (`/contact`), highlighting the current page.
+- Shared motion tokens and CSS entrance utilities support one-time scroll reveals on Projects, Skills, About, and Contact; reduced motion and unsupported APIs retain usable content. See [motion implementation](docs/architecture.md#homepage-hero-entrances) for page details.
 - JSON and URL-encoded request body parsing.
 - Static assets served from `src/public`, including theme/header CSS and `/js/header.js`.
 - Unmatched requests render a 404 page; centralized error middleware renders a generic 500 page. Clients requesting JSON retain the existing error payloads. All errors use `noindex, nofollow`.
@@ -48,20 +49,21 @@ Design mockups use Tailwind CSS through a CDN. Tailwind is not an installed appl
 │   ├── app.js                # Express setup, middleware, router mount, and error handler
 │   ├── routes/index.js       # Page routes and catch-all 404 registration
 │   ├── controllers/pageController.js # Page rendering, data lookup, and 404 response
-│   ├── views/pages/homepage.ejs # Homepage document
-│   ├── views/partials/header.ejs # Shared responsive header
+│   ├── views/pages/          # Six server-rendered page templates
+│   ├── views/partials/       # Shared head, header/footer, links, previews, and icons
 │   ├── config/seo.js         # Page metadata and configured URL helpers
-│   ├── views/partials/head.ejs # Shared SEO tags
 │   ├── views/404.ejs          # Not-found page
 │   ├── views/500.ejs          # Server-error page
-│   └── public/               # Theme/header/hero CSS and mobile-menu JavaScript
+│   └── public/               # Page/component CSS, browser scripts, images, and résumé PDF
+├── data/                     # Navigation, project records, and contact/profile configuration
+├── test/                     # Metadata, contact/social markup, and résumé HTTP checks
 ├── docs/designs/              # Design guide and desktop/tablet/mobile HTML + PNG references
 ├── package.json
 ├── package-lock.json
 └── LICENSE
 ```
 
-The app is exported separately from the server entry point. The app mounts `src/routes/index.js` with a single `app.use()` after static middleware. The router delegates page rendering, project lookup, and the catch-all 404 response to `src/controllers/pageController.js`. Global error handling remains in `src/app.js`; no service layer is needed for the static JSON data. EJS renders templates from the module-relative `src/views` directory. The homepage includes the shared header partial. Sora and Geist load through Google Fonts, with sans-serif fallbacks; application styling uses plain CSS.
+The app is exported separately from the server entry point. The app mounts `src/routes/index.js` with a single `app.use()` after static middleware. The router delegates page rendering, project lookup, and the catch-all 404 response to `src/controllers/pageController.js`. Global error handling remains in `src/app.js`; no service layer is needed for the static JSON data. EJS renders templates from the module-relative `src/views` directory. Page templates reuse shared head/header/footer partials. `app.locals.navigationLinks` supplies navigation; `app.locals.socialLinks` looks up GitHub/LinkedIn URLs from `data/contact.json` for the footer and About page. Sora and Geist load through Google Fonts, with sans-serif fallbacks; application styling uses plain CSS.
 
 ## Installation and local development
 
@@ -120,7 +122,7 @@ No build or lint script is defined.
 npm test
 ```
 
-`npm test` verifies server-rendered metadata for all five primary routes and both project case studies, canonical URL normalization, duplicate tags, HTML/JSON errors, indexing directives, escaping, fallback metadata, HEAD requests, and static CSS delivery. Résumé tests verify PDF delivery and the shared new-tab links. Email-card tests also verify mailto markup, the separate accessible copy button, missing-address fallback, and preservation of the other contact cards. Tests use a local HTTP server and a reserved example origin; no live deployment is contacted.
+`npm test` verifies server-rendered metadata for all five primary routes and both project case studies, canonical URL normalization, duplicate tags, HTML/JSON errors, indexing directives, escaping, fallback metadata, HEAD requests, and static CSS delivery. Résumé tests verify PDF delivery and the shared new-tab links. Contact tests verify mailto markup, the separate accessible copy button, missing-address fallback, other-card preservation, and consistent external social links across Contact, About, and the footer. Clipboard interaction and motion behavior require browser verification; they are not exercised by these Node tests. Tests use a local HTTP server and a reserved example origin; no live deployment is contacted.
 
 With the server running, manually check:
 
@@ -136,8 +138,7 @@ Page-specific metadata is configured in `src/config/seo.js` and rendered through
 
 ## Planned functionality and deployment
 
-- Implement EJS portfolio pages to present experience, skills, and projects.
-- Extend the implemented header with page sections using the references in [docs/designs](docs/designs/).
+The primary portfolio pages and navigation are implemented. Project demo/source URLs remain unconfigured; the second project record is explicitly planned/in development. Design references in [docs/designs](docs/designs/) guide styling but do not establish implemented functionality.
 
 Render is the intended hosting platform; deployment configuration and a live deployment have not been verified.
 
